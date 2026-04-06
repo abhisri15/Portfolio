@@ -1,145 +1,208 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  ArrowRight, 
-  Download, 
-  Github, 
-  Linkedin, 
-  Mail,
-  Code,
-  Brain,
-  Database,
-  Cloud,
-  Sparkles
-} from 'lucide-react';
+import { Github, Linkedin, Mail, ArrowRight, ChevronDown } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '../../context/ThemeContext';
-import { Link } from 'react-router-dom';
+
+const titles = ['Software Engineer', 'AI / ML Engineer', 'Backend Developer'];
+
+const socials = [
+  { icon: Github,   href: 'https://github.com/abhisri15',                               label: 'GitHub'   },
+  { icon: Linkedin, href: 'https://www.linkedin.com/in/abhikalp-srivastava-00ab4122a/', label: 'LinkedIn' },
+  { icon: Mail,     href: 'mailto:abhikalp15092003@gmail.com',                          label: 'Email'    },
+];
+
+const stats = [
+  { value: '9.27', label: 'CGPA' },
+  { value: '4+',   label: 'Internships' },
+  { value: '15+',  label: 'Projects' },
+  { value: '5+',   label: 'Awards' },
+];
+
+const techStack = ['Python', 'Java', 'Flask', 'GCP', 'Docker', 'TensorFlow', 'LLMs', 'RAG'];
 
 const HeroSection = () => {
   const [currentTitle, setCurrentTitle] = useState(0);
   const { theme } = useTheme();
-  const titles = [
-    "ML Engineer",
-    "Software Developer", 
-    "Data Scientist",
-    "AI Enthusiast"
-  ];
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTitle((prev) => (prev + 1) % titles.length);
-    }, 3000);
-    return () => clearInterval(interval);
+    ['1', '2'].forEach(n => { const i = new window.Image(); i.src = `/${n}.jpeg`; });
   }, []);
 
-  const skills = [
-    { icon: Brain, label: "Machine Learning", color: "from-purple-500 to-pink-500" },
-    { icon: Code, label: "Software Development", color: "from-blue-500 to-cyan-500" },
-    { icon: Database, label: "Data Science", color: "from-green-500 to-emerald-500" },
-    { icon: Cloud, label: "Cloud Computing", color: "from-orange-500 to-red-500" },
-  ];
+  useEffect(() => {
+    const id = setInterval(() => setCurrentTitle(p => (p + 1) % titles.length), 3000);
+    return () => clearInterval(id);
+  }, []);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[600px]">
-      {/* Left Content */}
-      <div className="space-y-8">
-        <div className="space-y-4">
-          <div className="flex items-center space-x-2">
-            <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-            <span className="text-sm text-gray-600 dark:text-gray-400 font-medium">Available for opportunities</span>
-          </div>
+    <>
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
-          <h1 className="text-4xl md:text-6xl font-bold leading-tight">
-            <span className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 dark:from-white dark:via-gray-200 dark:to-white bg-clip-text text-transparent">
-              Hello, I'm
-            </span>
+      {/* ── Left ──────────────────────────────────────── */}
+      <motion.div
+        className="space-y-7"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+      >
+        {/* Status pill */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.15 }}
+          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-100 dark:bg-gray-800 border border-gray-200/80 dark:border-gray-700/60"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+          </span>
+          <span className="font-mono text-xs text-gray-600 dark:text-gray-400">SWE @ UKG · Pune</span>
+        </motion.div>
+
+        {/* Name */}
+        <div>
+          <h1 className="text-6xl md:text-7xl font-bold leading-[1.05] tracking-tight">
+            <span className="text-gray-900 dark:text-white">Abhikalp</span>
             <br />
-            <span className="bg-gradient-to-r from-accent-500 via-accent-600 to-accent-700 bg-clip-text text-transparent">
-              Abhikalp
+            <span className="bg-gradient-to-r from-accent-500 to-violet-500 bg-clip-text text-transparent">
+              Srivastava
             </span>
           </h1>
+        </div>
 
-          <div className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 h-8">
-            I'm a{' '}
-            <span className="bg-gradient-to-r from-accent-500 to-accent-600 bg-clip-text text-transparent font-semibold">
+        {/* Animated title */}
+        <div className="flex items-center gap-2 h-9">
+          <span className="font-mono text-lg text-accent-500 select-none">$</span>
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={currentTitle}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="font-mono text-xl font-medium text-gray-700 dark:text-gray-300 cursor-blink"
+            >
               {titles[currentTitle]}
-            </span>
+            </motion.span>
+          </AnimatePresence>
+        </div>
+
+        {/* Bio */}
+        <p className="text-base text-gray-500 dark:text-gray-400 leading-relaxed max-w-md">
+          Building production-grade backend systems and agentic AI pipelines at UKG.
+          B.Tech CSE graduate from IIIT Bhubaneswar with a passion for ML, cloud-native
+          architecture, and shipping things that matter.
+        </p>
+
+        {/* CTA row */}
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="https://drive.google.com/file/d/1xvys5_d_xIXIQPj0ZjBuZjKI0kFbvvXN/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent-500 hover:bg-accent-600 text-white text-sm font-medium rounded-lg shadow-md shadow-accent-500/20 hover:shadow-accent-500/30 transition-all duration-200"
+          >
+            View Resume <ArrowRight className="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="mailto:abhikalp15092003@gmail.com"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-transparent text-gray-700 dark:text-gray-300 text-sm font-medium rounded-lg border border-gray-300/60 dark:border-gray-600/50 hover:border-gray-400 dark:hover:border-gray-500 transition-all duration-200"
+          >
+            Say Hello
+          </a>
+        </div>
+
+        {/* Social links */}
+        <div className="flex items-center gap-2">
+          {socials.map(({ icon: Icon, href, label }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              className="p-2 rounded-lg text-gray-400 dark:text-gray-500 border border-transparent hover:text-accent-500 hover:border-gray-200 dark:hover:border-gray-700 transition-all duration-200"
+            >
+              <Icon className="w-4 h-4" />
+            </a>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* ── Right ─────────────────────────────────────── */}
+      <motion.div
+        className="space-y-6"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.15 }}
+      >
+        {/* Profile image */}
+        <div className="relative mx-auto w-72 h-72 md:w-80 md:h-80">
+          <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-accent-400/30 to-violet-400/30 blur-xl scale-110" />
+          <div className="relative w-full h-full rounded-2xl overflow-hidden ring-1 ring-white/20 dark:ring-gray-700/40 shadow-xl">
+            <img
+              src={theme === 'dark' ? '/1.jpeg' : '/2.jpeg'}
+              alt="Abhikalp Srivastava"
+              className="w-full h-full object-cover"
+              style={{ transition: 'opacity 0.15s' }}
+            />
           </div>
-
-          <p className="text-lg text-gray-600 dark:text-gray-300 leading-relaxed max-w-lg">
-            Passionate about building intelligent systems that solve real-world problems. 
-            From agricultural tech to autonomous systems, I love turning complex challenges into elegant solutions.
-          </p>
+          {/* Accent dot decorations */}
+          <div className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-accent-500 ring-2 ring-white dark:ring-gray-900" />
+          <div className="absolute -bottom-1.5 -left-1.5 w-3.5 h-3.5 rounded-full bg-violet-500 ring-2 ring-white dark:ring-gray-900" />
         </div>
 
-        {/* Social Links */}
-        <div className="flex space-x-4">
-          {[
-            { icon: Github, href: "https://github.com/abhisri15", label: "GitHub" },
-            { icon: Linkedin, href: "https://www.linkedin.com/in/abhikalp-srivastava-00ab4122a/", label: "LinkedIn" },
-            { icon: Mail, href: "mailto:abhikalp15092003@gmail.com", label: "Email" },
-          ].map((social, index) => {
-            const Icon = social.icon;
-            return (
-              <a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded-xl hover:bg-accent-500 hover:text-white transition-all duration-300"
-              >
-                <Icon className="w-5 h-5" />
-              </a>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Right Content - Profile & Skills */}
-      <div className="relative">
-        <div className="relative">
-          {/* Profile Image */}
-          <div className="relative mx-auto w-80 h-80 mb-8">
-            <div className="absolute inset-0 bg-gradient-to-br from-accent-500/20 to-purple-500/20 rounded-3xl blur-2xl"></div>
-            <div className="relative w-full h-full bg-gradient-to-br from-accent-500 to-accent-600 rounded-3xl p-1 shadow-2xl">
-              <div className="w-full h-full rounded-3xl overflow-hidden bg-white dark:bg-gray-800">
-                <img
-                  src={theme === 'dark' ? "/1.jpeg" : "/2.jpeg"}
-                  alt="Abhikalp Srivastava"
-                  className="w-full h-full object-cover transition-all duration-500 hover:scale-105"
-                  onMouseOver={e => (e.currentTarget.src = theme === 'dark' ? '/2.jpeg' : '/1.jpeg')}
-                  onMouseOut={e => (e.currentTarget.src = theme === 'dark' ? '/1.jpeg' : '/2.jpeg')}
-                />
-              </div>
+        {/* Stats row */}
+        <div className="grid grid-cols-4 gap-2">
+          {stats.map(s => (
+            <div
+              key={s.label}
+              className="card text-center py-4 px-2"
+            >
+              <div className="font-mono text-lg font-bold text-accent-600 dark:text-accent-400">{s.value}</div>
+              <div className="font-mono text-[10px] text-gray-400 dark:text-gray-500 mt-0.5 uppercase tracking-wide">{s.label}</div>
             </div>
-            {/* Floating Elements */}
-            <div className="absolute -top-4 -right-4 w-8 h-8 bg-gradient-to-br from-pink-500 to-purple-500 rounded-full"></div>
-            <div className="absolute -bottom-4 -left-4 w-6 h-6 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full"></div>
-          </div>
+          ))}
+        </div>
 
-          {/* Skills Grid */}
-          <div className="grid grid-cols-2 gap-4">
-            {skills.map((skill, index) => {
-              const Icon = skill.icon;
-              return (
-                <div
-                  key={skill.label}
-                  className="relative group"
-                >
-                  <div className={`p-4 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-2xl border border-gray-200/50 dark:border-gray-700/50 hover:border-accent-500/50 transition-all duration-300`}>
-                    <div className={`w-10 h-10 bg-gradient-to-br ${skill.color} rounded-xl flex items-center justify-center mb-3 group-hover:scale-110 transition-transform duration-300`}>
-                      <Icon className="w-5 h-5 text-white" />
-                    </div>
-                    <h3 className="font-semibold text-sm text-gray-800 dark:text-gray-200 leading-tight">
-                      {skill.label}
-                    </h3>
-                  </div>
-                </div>
-              );
-            })}
+        {/* Tech stack */}
+        <div className="card p-4">
+          <p className="font-mono text-[10px] text-gray-400 dark:text-gray-500 mb-3 select-none">// core stack</p>
+          <div className="flex flex-wrap gap-1.5">
+            {techStack.map(t => (
+              <span
+                key={t}
+                className="font-mono text-[11px] px-2.5 py-1 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 rounded border border-gray-200/70 dark:border-gray-700/50"
+              >
+                {t}
+              </span>
+            ))}
           </div>
         </div>
-      </div>
+      </motion.div>
+
     </div>
+
+    {/* Scroll hint */}
+    <motion.div
+      className="flex justify-center pt-16 md:pt-20"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 1 }}
+    >
+      <button
+        onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+        className="flex flex-col items-center gap-1.5 text-gray-300 dark:text-gray-600 hover:text-accent-400 dark:hover:text-accent-500 transition-colors"
+      >
+        <span className="font-mono text-[10px] tracking-widest uppercase select-none">scroll</span>
+        <motion.div
+          animate={{ y: [0, 4, 0] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ChevronDown className="w-4 h-4" />
+        </motion.div>
+      </button>
+    </motion.div>
+    </>
   );
 };
 

@@ -131,88 +131,74 @@ const ContactSection = () => {
   ];
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-8">
       {/* Header */}
-      <div className="text-center space-y-4">
-        <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
-          Get In Touch
-        </h2>
-        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-          Have a question or want to work together? I'd love to hear from you. Let's create something amazing!
+      <div className="space-y-2">
+        <p className="font-mono text-xs text-accent-500/60 dark:text-accent-400/50 select-none">// contact.init()</p>
+        <h2 className="text-5xl font-bold text-gray-900 dark:text-white">Get In Touch</h2>
+        <p className="text-base text-gray-500 dark:text-gray-400 max-w-xl">
+          Have a question or want to collaborate? I'd love to hear from you.
         </p>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-        {/* Contact Information */}
-        <div className="space-y-8">
-          {/* Contact Cards */}
-          <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-              Contact Information
-            </h3>
-            {contactInfo.map((contact, index) => {
-              const Icon = contact.icon;
-              const content = (
-                <div className="p-6 bg-gradient-to-br from-white/80 to-white/40 dark:from-gray-800/80 dark:to-gray-800/40 backdrop-blur-sm rounded-2xl border border-gray-200/50 dark:border-gray-700/50 shadow-lg hover:shadow-xl transition-all duration-300">
-                  <div className="flex items-center space-x-4">
-                    <div className={`w-12 h-12 bg-gradient-to-br ${contact.color} rounded-xl flex items-center justify-center`}>
-                      <Icon className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="font-semibold text-gray-900 dark:text-white">{contact.label}</h4>
-                      <p className="text-gray-600 dark:text-gray-300">{contact.value}</p>
-                    </div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Left — info */}
+        <div className="space-y-4">
+          {/* Contact items */}
+          <div className="card p-5 space-y-1">
+            <p className="font-mono text-[10px] text-gray-400 dark:text-gray-600 mb-3 select-none">// reach_me_at</p>
+            {contactInfo.map((c, i) => {
+              const Icon = c.icon;
+              const inner = (
+                <div className="flex items-center gap-3 py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                  <Icon className="w-3.5 h-3.5 text-accent-500 flex-shrink-0" />
+                  <div>
+                    <p className="font-mono text-[10px] text-gray-400 dark:text-gray-500">{c.label}</p>
+                    <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">{c.value}</p>
                   </div>
                 </div>
               );
-              return contact.href ? (
-                <a key={index} href={contact.href} className="block">
-                  {content}
-                </a>
-              ) : (
-                <div key={index}>
-                  {content}
-                </div>
-              );
+              return c.href
+                ? <a key={i} href={c.href}>{inner}</a>
+                : <div key={i}>{inner}</div>;
             })}
           </div>
-          {/* Social Links */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-              Connect With Me
-            </h3>
-            <div className="flex space-x-4">
-              {socialLinks.map((social, index) => {
-                const Icon = social.icon;
+
+          {/* Social */}
+          <div className="card p-5">
+            <p className="font-mono text-[10px] text-gray-400 dark:text-gray-600 mb-3 select-none">// connect</p>
+            <div className="flex gap-3">
+              {socialLinks.map((s, i) => {
+                const Icon = s.icon;
                 return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`p-4 bg-gradient-to-br ${social.color} text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300`}
-                  >
-                    <Icon className="w-6 h-6" />
+                  <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+                    className="p-2.5 rounded-lg border border-gray-200/70 dark:border-gray-700/50 text-gray-400 hover:text-accent-500 hover:border-accent-400/50 transition-all duration-200">
+                    <Icon className="w-4 h-4" />
                   </a>
                 );
               })}
             </div>
           </div>
-          {/* Availability Status */}
-          <div className="p-6 bg-gradient-to-br from-green-50/80 to-emerald-50/40 dark:from-green-900/30 dark:to-emerald-900/20 backdrop-blur-sm rounded-2xl border border-green-200/50 dark:border-green-700/50">
-            <div className="flex items-center space-x-3">
-              <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              <span className="font-semibold text-green-700 dark:text-green-300">Available for opportunities</span>
+
+          {/* Status */}
+          <div className="card p-5 border-l-2 border-l-emerald-500">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400 font-medium">SWE @ UKG, Pune</span>
             </div>
-            <p className="text-green-600 dark:text-green-400 text-sm mt-2">
-              Currently open to internships, freelance projects, and collaboration opportunities.
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              Open to side projects, research collaborations, and interesting conversations.
             </p>
           </div>
         </div>
-        {/* Contact Form */}
-        <div className="space-y-8 p-8 bg-gradient-to-br from-blue-50/80 to-accent-50/40 dark:from-blue-900/30 dark:to-accent-900/20 backdrop-blur-sm rounded-2xl border border-blue-200/50 dark:border-accent-700/50 shadow-lg">
-          <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center">
-            <MessageCircle className="w-6 h-6 text-accent-500 mr-3" />
-            Send Message
+
+        {/* Right — form */}
+        <div className="card p-6">
+          <h3 className="font-semibold text-gray-900 dark:text-white mb-5 flex items-center gap-2">
+            <MessageCircle className="w-4 h-4 text-accent-500" />
+            Send a Message
           </h3>
           <form onSubmit={handleSubmit} className="space-y-6">
             {/* Name Field */}
@@ -228,7 +214,7 @@ const ContactSection = () => {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-white/50 dark:bg-gray-700/50 border border-gray-300/50 dark:border-gray-600/50 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all duration-300"
+                className="w-full px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800/60 border border-gray-200/70 dark:border-gray-700/50 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-accent-500 focus:border-accent-400 transition-all duration-200"
                 placeholder="Your full name"
               />
             </div>
@@ -245,7 +231,7 @@ const ContactSection = () => {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-white/50 dark:bg-gray-700/50 border border-gray-300/50 dark:border-gray-600/50 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all duration-300"
+                className="w-full px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800/60 border border-gray-200/70 dark:border-gray-700/50 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-accent-500 focus:border-accent-400 transition-all duration-200"
                 placeholder="your.email@example.com"
               />
             </div>
@@ -262,7 +248,7 @@ const ContactSection = () => {
                 value={formData.subject}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-white/50 dark:bg-gray-700/50 border border-gray-300/50 dark:border-gray-600/50 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all duration-300"
+                className="w-full px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800/60 border border-gray-200/70 dark:border-gray-700/50 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-accent-500 focus:border-accent-400 transition-all duration-200"
                 placeholder="What's this about?"
               />
             </div>
@@ -279,7 +265,7 @@ const ContactSection = () => {
                 onChange={handleChange}
                 required
                 rows={5}
-                className="w-full px-4 py-3 bg-white/50 dark:bg-gray-700/50 border border-gray-300/50 dark:border-gray-600/50 rounded-xl text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent transition-all duration-300 resize-none"
+                className="w-full px-3.5 py-2.5 text-sm bg-gray-50 dark:bg-gray-800/60 border border-gray-200/70 dark:border-gray-700/50 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-accent-500 focus:border-accent-400 transition-all duration-200 resize-none"
                 placeholder="Tell me about your project or question..."
               ></textarea>
             </div>

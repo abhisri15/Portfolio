@@ -1,300 +1,257 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { 
-  Download, 
-  Briefcase, 
-  GraduationCap, 
-  Award,
-  Code,
-  Brain,
-  Database,
-  Cloud,
-  Globe,
-  Cpu,
-  Calendar,
-  MapPin,
-  Building
-} from 'lucide-react';
+import { Download, Briefcase, GraduationCap, Award, Code, Calendar, MapPin, ExternalLink, Trophy, Star } from 'lucide-react';
 import { educationData } from '../../data/educationData';
 
-const ResumeSection = () => {
-  const experiences = [
-    {
-      company: 'NXP India',
-      position: 'Technical Intern',
-      duration: 'Jan 2025 - Jun 2025',
-      location: 'Bangalore, India',
-      type: 'Current',
-      responsibilities: [
-        'Developed Python-based automation scripts for data processing and workflow optimization, improving task efficiency by over 30%',
-        'Collaborated with cross-functional teams to integrate proprietary systems with external APIs and third-party tools',
-        'Assisted in designing and delivering AI/ML training programs, enabling effective knowledge transfer across teams'
-      ]
-    },
-    {
-      company: 'NXP India',
-      position: 'Technical Intern',
-      duration: 'May 2024 - Jul 2024',
-      location: 'Bangalore, India',
-      type: 'Past',
-      responsibilities: [
-        'Engineered automated multi-label NLP classification system using Python, Scikit-Learn, and TF-IDF vectorization, achieving 78% accuracy',
-        'Constructed text preprocessing pipelines and evaluated model performance across multiple algorithms',
-        'Packaged the optimal model as a Python module with 92% recall'
-      ]
-    },
-    {
-      company: 'MyParticipants',
-      position: 'Software Development Intern',
-      duration: 'Dec 2023 - Feb 2024',
-      location: 'Remote',
-      type: 'Past',
-      responsibilities: [
-        'Built a robust speech analytics platform using Whisper API and PyAnnote-Audio clustering',
-        'Achieved 15% reduction in Word Error Rate (WER) and improved speaker diarization accuracy by 22%',
-        'Architected scalable GCP cloud infrastructure, reducing cloud expenses by 35%'
-      ]
-    }
-  ];
+const RESUME_LINK = 'https://drive.google.com/file/d/1xvys5_d_xIXIQPj0ZjBuZjKI0kFbvvXN/view?usp=sharing';
 
-  const skills = {
-    'Programming Languages': [
-      { name: 'Python', level: 90 },
-      { name: 'C++', level: 95 },
-      { name: 'SQL', level: 90 },
-      { name: 'C', level: 85 },
+const experiences = [
+  {
+    company: 'UKG',
+    role: 'Software Engineer',
+    period: 'Aug 2025 – Present',
+    location: 'Pune, India',
+    current: true,
+    points: [
+      'Develop and maintain tenant-aware backend microservices for UKG WFM scheduling; own end-to-end feature delivery, production incident resolution, CI/CD pipelines (GitHub Actions), and cloud-native deployments with full observability.',
+      'Co-designed an agentic AI reconciliation pipeline (n8n, RAG, LLMs) automating worker-comp code mapping; shipped production-ready MVP in ~2 weeks with 75% accuracy, mitigating $60M financial risk and $50M premium exposure.',
+      'Ranked 2nd globally (1000+ teams) in UKG Innovation Hackathon partnered with Tesla.',
     ],
-    'Machine Learning & AI': [
-      { name: 'PyTorch', level: 80 },
-      { name: 'TensorFlow', level: 90 },
-      { name: 'NLP', level: 95 },
-      { name: 'Scikit Learn', level: 90 },
-      { name: 'Computer Vision', level: 85 },
-      { name: 'MLOps', level: 40 },
+  },
+  {
+    company: 'NXP India',
+    role: 'Technical Intern',
+    period: 'Jan 2025 – Jul 2025',
+    location: 'Bangalore, India',
+    current: false,
+    points: [
+      'Engineered Python automation scripts improving team efficiency by 30% and saving 200+ engineer-hours; integrated proprietary systems with external REST APIs.',
+      'Designed and delivered AI/ML training globally, enabling effective knowledge transfer across teams.',
     ],
-    'Web & Cloud': [
-      { name: 'Flask', level: 85 },
-      { name: 'REST APIs', level: 80 },
-      { name: 'GCP', level: 75 },
-      { name: 'Git', level: 85 },
-      { name: 'Linux', level: 65 },
+  },
+  {
+    company: 'NXP India',
+    role: 'Technical Intern',
+    period: 'May 2024 – Jul 2024',
+    location: 'Bangalore, India',
+    current: false,
+    points: [
+      'Built an end-to-end multi-label text classification pipeline achieving 78% accuracy and 92% recall, reducing manual processing time by 60%.',
+      'Packaged top-performing models (LogReg/RF/SVM) into reproducible ML pipelines for production deployment.',
     ],
-  };
+  },
+  {
+    company: 'MyParticipants',
+    role: 'Software Development Intern',
+    period: 'Dec 2023 – Feb 2024',
+    location: 'Remote',
+    current: false,
+    points: [
+      'Engineered a speech analytics platform using Whisper API and PyAnnote-Audio clustering, reducing WER by 15% and improving speaker diarization accuracy by 22% across 500+ hours of audio.',
+      'Architected scalable GCP infrastructure using Cloud Storage and App Engine, reducing cloud costs by 35%.',
+    ],
+  },
+];
 
-  const achievements = [
-    "NXP Q2'25 Outstanding Collaboration and Teamwork Award",
-    "NXP Q3'24 Outstanding Collaboration Award for automation efforts",
-    "Top 3 Finalist at HackFest'23 ML Hackathon (100+ teams)",
-    "IEEE-Published Research at ESIC 2024 International Conference"
-  ];
+const skillGroups = [
+  { label: '// languages',    skills: ['Python', 'Java', 'C++', 'SQL'] },
+  { label: '// backend',      skills: ['Flask', 'REST APIs', 'Microservices', 'Multithreading', 'System Design', 'OOP', 'Gradle', 'JUnit'] },
+  { label: '// cloud',        skills: ['GCP', 'Docker', 'Kubernetes', 'CI/CD', 'GitHub Actions', 'Git'] },
+  { label: '// ml & ai',      skills: ['TensorFlow', 'PyTorch', 'Scikit-Learn', 'NLP', 'Deep Learning', 'Generative AI', 'LLMs', 'RAG'] },
+  { label: '// fundamentals', skills: ['DSA', 'Operating Systems', 'DBMS', 'Computer Networks', 'Design Patterns'] },
+];
 
-  return (
-    <div className="space-y-12">
-      {/* Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center space-y-6"
-      >
-        <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300 bg-clip-text text-transparent">
-          My Resume
-        </h2>
-        <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-          A comprehensive overview of my professional journey, skills, and achievements.
-        </p>
-        <motion.a
-          href="https://drive.google.com/file/d/1fMzc-2nRgIr2Aqlw3ZVnuvgpKZ1TIGJd/view"
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-accent-500 to-accent-600 text-white rounded-xl font-medium shadow-lg shadow-accent-500/25 hover:shadow-accent-500/40 transition-all duration-300"
-        >
-          <Download className="w-5 h-5" />
-          <span>Download PDF Resume</span>
-        </motion.a>
-      </motion.div>
+const awards = [
+  { icon: Trophy, title: 'UKG Celebrate U Award (Bronze) ×2', desc: 'Team ranked 2nd globally (1000+ teams) in UKG Innovation Hackathon (w/ Tesla) for agentic AI solution.' },
+  { icon: Star,   title: 'NXP Cheers for Peers Award ×2',     desc: 'Cross-team collaboration and automation saving 200+ engineer-hours.' },
+  { icon: Award,  title: "Top 3 – HackFest'23 ML Hackathon",  desc: 'Top 3 out of 100+ competing teams.' },
+  { icon: ExternalLink, title: 'IEEE-Published Researcher',   desc: 'CNN-based plant disease detection; ESIC 2024 International Conference.' },
+];
 
-      {/* Education */}
-      <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="space-y-6"
-      >
-        <h3 className="text-3xl font-bold flex items-center">
-          <GraduationCap className="w-8 h-8 text-accent-500 mr-4" />
-          Education
-        </h3>
-        <div className="grid grid-cols-1 gap-6">
-          {educationData.map((education, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-              className="p-8 bg-gradient-to-br from-blue-50/80 to-purple-50/40 dark:from-blue-900/30 dark:to-purple-900/20 backdrop-blur-sm rounded-2xl border border-blue-200/50 dark:border-purple-700/50 shadow-lg hover:shadow-xl transition-all duration-300"
-            >
-              <div className="flex items-start space-x-6">
-                <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-500 rounded-xl flex items-center justify-center flex-shrink-0">
-                  <GraduationCap className="w-8 h-8 text-white" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{education.degree}</h4>
-                  <p className="text-accent-600 dark:text-accent-400 font-medium mb-2">{education.institution}</p>
-                  <div className="flex flex-wrap items-center gap-4 text-gray-600 dark:text-gray-400 text-sm">
-                    <span className="flex items-center"><Calendar className="w-4 h-4 mr-1" />{education.date}</span>
-                    <span className="flex items-center"><MapPin className="w-4 h-4 mr-1" />{education.location}</span>
-                    {education.gpa && <span className="font-semibold text-green-600 dark:text-green-400 bg-green-100 dark:bg-green-900/30 px-3 py-1 rounded-full">CGPA: {education.gpa}</span>}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.45, delay },
+});
 
-      {/* Experience */}
-      <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        className="space-y-6"
-      >
-        <h3 className="text-3xl font-bold flex items-center">
-          <Briefcase className="w-8 h-8 text-accent-500 mr-4" />
-          Professional Experience
-        </h3>
-        <div className="space-y-6">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 + index * 0.1 }}
-              className="relative"
-            >
-              <div className="p-8 bg-gradient-to-br from-green-50/80 to-emerald-50/40 dark:from-green-900/30 dark:to-emerald-900/20 backdrop-blur-sm rounded-2xl border border-green-200/50 dark:border-emerald-700/50 shadow-lg hover:shadow-xl transition-all duration-300">
-                <div className="flex items-start justify-between mb-6">
-                  <div className="flex items-start space-x-6">
-                    <div className="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-600 rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Building className="w-8 h-8 text-white" />
-                    </div>
-                    <div>
-                      <h4 className="text-xl font-bold text-gray-900 dark:text-white">{exp.position}</h4>
-                      <p className="text-accent-600 dark:text-accent-400 font-medium text-lg">{exp.company}</p>
-                      <div className="flex items-center space-x-4 text-gray-600 dark:text-gray-400 mt-2">
-                        <span className="flex items-center">
-                          <Calendar className="w-4 h-4 mr-1" />
-                          {exp.duration}
-                        </span>
-                        <span className="flex items-center">
-                          <MapPin className="w-4 h-4 mr-1" />
-                          {exp.location}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <span className={`px-4 py-2 rounded-full text-sm font-medium ${
-                    exp.type === 'Current' 
-                      ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' 
-                      : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400'
-                  }`}>
-                    {exp.type}
-                  </span>
-                </div>
-                <ul className="space-y-3">
-                  {exp.responsibilities.map((resp, respIndex) => (
-                    <li key={respIndex} className="flex items-start">
-                      <div className="w-2 h-2 bg-accent-500 rounded-full mt-2 mr-4 flex-shrink-0"></div>
-                      <span className="text-gray-600 dark:text-gray-300 leading-relaxed">{resp}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* Skills */}
-      <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.8 }}
-        className="space-y-6"
-      >
-        <h3 className="text-3xl font-bold flex items-center">
-          <Code className="w-8 h-8 text-accent-500 mr-4" />
-          Technical Skills
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {Object.entries(skills).map(([category, skillList], categoryIndex) => (
-            <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 1.0 + categoryIndex * 0.1 }}
-              className="p-8 bg-gradient-to-br from-indigo-50/80 to-cyan-50/40 dark:from-indigo-900/30 dark:to-cyan-900/20 backdrop-blur-sm rounded-2xl border border-indigo-200/50 dark:border-cyan-700/50 shadow-lg"
-            >
-              <h4 className="text-xl font-bold text-accent-600 dark:text-accent-400 mb-6">{category}</h4>
-              <div className="space-y-4">
-                {skillList.map((skill, skillIndex) => (
-                  <div key={skill.name} className="space-y-2">
-                    <div className="flex justify-between items-center">
-                      <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{skill.name}</span>
-                      <span className="text-xs text-gray-500 dark:text-gray-400">{skill.level}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
-                      <motion.div
-                        className="bg-gradient-to-r from-accent-500 to-accent-600 h-2 rounded-full"
-                        initial={{ width: 0 }}
-                        animate={{ width: `${skill.level}%` }}
-                        transition={{ duration: 1, delay: 1.2 + categoryIndex * 0.1 + skillIndex * 0.1 }}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-
-      {/* Achievements */}
-      <motion.section
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 1.2 }}
-        className="space-y-6"
-      >
-        <h3 className="text-3xl font-bold flex items-center">
-          <Award className="w-8 h-8 text-accent-500 mr-4" />
-          Achievements & Recognition
-        </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {achievements.map((achievement, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 1.4 + index * 0.1 }}
-              whileHover={{ scale: 1.02, y: -2 }}
-              className="p-6 bg-gradient-to-br from-yellow-50/80 to-orange-50/40 dark:from-yellow-900/30 dark:to-orange-900/20 backdrop-blur-sm rounded-2xl border border-yellow-200/50 dark:border-yellow-700/50 shadow-lg"
-            >
-              <div className="flex items-start space-x-4">
-                <div className="w-12 h-12 bg-gradient-to-br from-yellow-500 to-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Award className="w-6 h-6 text-white" />
-                </div>
-                <p className="text-gray-700 dark:text-gray-300 font-medium leading-relaxed">{achievement}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
+const SectionLabel = ({ icon: Icon, title, comment }: { icon: React.FC<{className?:string}>, title: string, comment: string }) => (
+  <div className="flex items-center gap-3 mb-6">
+    <div className="w-9 h-9 rounded-lg bg-accent-500/10 dark:bg-accent-500/15 flex items-center justify-center flex-shrink-0">
+      <Icon className="w-4.5 h-4.5 text-accent-500" />
     </div>
-  );
-};
+    <h3 className="font-bold text-2xl text-gray-900 dark:text-white">{title}</h3>
+    <span className="font-mono text-xs text-gray-400 dark:text-gray-600 select-none">{comment}</span>
+  </div>
+);
+
+const ResumeSection = () => (
+  <div className="space-y-14">
+
+    {/* Header */}
+    <motion.div {...fadeUp()} className="space-y-4">
+      <p className="font-mono text-xs text-accent-500/60 dark:text-accent-400/50 select-none">// resume.json</p>
+      <h2 className="text-5xl font-bold text-gray-900 dark:text-white">My Resume</h2>
+      <p className="text-base text-gray-500 dark:text-gray-400 max-w-xl">Professional journey, skills, and achievements.</p>
+      <a
+        href={RESUME_LINK}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent-500 hover:bg-accent-600 text-white text-sm font-medium rounded-lg shadow-md shadow-accent-500/20 transition-all duration-200"
+      >
+        <Download className="w-4 h-4" />
+        View Resume
+        <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+      </a>
+    </motion.div>
+
+    {/* Education */}
+    <motion.section {...fadeUp(0.05)}>
+      <SectionLabel icon={GraduationCap} title="Education" comment="// education[]" />
+      <div className="space-y-3">
+        {educationData.map((edu, i) => (
+          <div key={i} className="card card-hover p-6 flex items-start gap-5">
+            <div className="w-10 h-10 rounded-xl bg-accent-500/10 dark:bg-accent-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <GraduationCap className="w-5 h-5 text-accent-500" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-semibold text-base text-gray-900 dark:text-white">{edu.degree}</p>
+              <p className="text-sm text-accent-600 dark:text-accent-400 mt-0.5 font-medium">{edu.institution}</p>
+              <div className="flex flex-wrap gap-3 mt-2">
+                <span className="font-mono text-xs text-gray-400 flex items-center gap-1">
+                  <Calendar className="w-3 h-3"/>{edu.date}
+                </span>
+                <span className="font-mono text-xs text-gray-400 flex items-center gap-1">
+                  <MapPin className="w-3 h-3"/>{edu.location}
+                </span>
+                {edu.gpa && (
+                  <span className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/20 px-2.5 py-0.5 rounded-md border border-emerald-200/50 dark:border-emerald-700/30">
+                    {edu.gpa.includes('%') ? edu.gpa : `CGPA ${edu.gpa}`}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </motion.section>
+
+    {/* Experience */}
+    <motion.section {...fadeUp(0.1)}>
+      <SectionLabel icon={Briefcase} title="Experience" comment="// work_history[]" />
+      <div className="relative pl-5 border-l-2 border-gray-100 dark:border-white/[0.06] space-y-5">
+        {experiences.map((exp, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0, x: -12 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: 0.15 + i * 0.07 }}
+            className="relative"
+          >
+            {/* Timeline node */}
+            <div className={`absolute -left-[21px] top-6 w-3 h-3 rounded-full border-2 ${
+              exp.current
+                ? 'bg-orange-400 border-orange-500 shadow-[0_0_8px_rgba(251,146,60,0.6)]'
+                : 'bg-white dark:bg-[#0e0e0e] border-gray-300 dark:border-gray-600'
+            }`} />
+
+            <div className={`card p-6 ${exp.current ? 'border-l-2 border-l-orange-400' : ''}`}>
+              {/* Header */}
+              <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                <div>
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <h4 className="font-bold text-lg text-gray-900 dark:text-white">{exp.role}</h4>
+                    {exp.current && (
+                      <span className="inline-flex items-center gap-1 font-mono text-[11px] px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-orange-900/25 text-orange-600 dark:text-orange-400 border border-orange-200/60 dark:border-orange-700/30">
+                        <span className="w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse" />live
+                      </span>
+                    )}
+                  </div>
+                  <p className={`text-sm font-semibold mt-1 ${exp.current ? 'text-orange-600 dark:text-orange-400' : 'text-accent-600 dark:text-accent-400'}`}>
+                    {exp.company}
+                  </p>
+                </div>
+                <div className="text-right">
+                  <p className="font-mono text-xs text-gray-400 flex items-center gap-1.5 justify-end">
+                    <Calendar className="w-3.5 h-3.5"/>{exp.period}
+                  </p>
+                  <p className="font-mono text-xs text-gray-400 flex items-center gap-1.5 justify-end mt-1">
+                    <MapPin className="w-3.5 h-3.5"/>{exp.location}
+                  </p>
+                </div>
+              </div>
+              {/* Points */}
+              <ul className="space-y-2.5 border-t border-gray-100 dark:border-white/[0.05] pt-4">
+                {exp.points.map((p, pi) => (
+                  <li key={pi} className="flex items-start gap-3 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
+                    <span className={`font-mono text-xs flex-shrink-0 mt-0.5 ${exp.current ? 'text-orange-400' : 'text-gray-300 dark:text-gray-600'}`}>
+                      {String(pi + 1).padStart(2, '0')}
+                    </span>
+                    {p}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </motion.section>
+
+    {/* Skills */}
+    <motion.section {...fadeUp(0.15)}>
+      <SectionLabel icon={Code} title="Technical Skills" comment="// skills{}" />
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {skillGroups.map((g, i) => (
+          <motion.div
+            key={g.label}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: 0.2 + i * 0.06 }}
+            className="card card-hover p-5"
+          >
+            <p className="font-mono text-xs text-accent-500 dark:text-accent-400 mb-3.5 select-none font-medium">{g.label}</p>
+            <div className="flex flex-wrap gap-2">
+              {g.skills.map(s => (
+                <span
+                  key={s}
+                  className="font-mono text-xs px-2.5 py-1 bg-gray-50 dark:bg-white/[0.04] text-gray-600 dark:text-gray-400 rounded-lg border border-gray-100 dark:border-white/[0.06] hover:border-accent-400/40 hover:text-accent-600 dark:hover:text-accent-400 transition-colors cursor-default"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        ))}
+      </div>
+    </motion.section>
+
+    {/* Awards */}
+    <motion.section {...fadeUp(0.2)}>
+      <SectionLabel icon={Award} title="Awards & Recognition" comment="// awards[]" />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {awards.map((a, i) => {
+          const Icon = a.icon;
+          return (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.35, delay: 0.25 + i * 0.06 }}
+              className="card card-hover flex items-start gap-4 p-6"
+            >
+              <div className="w-9 h-9 rounded-xl bg-accent-500/10 dark:bg-accent-500/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <Icon className="w-4 h-4 text-accent-500" />
+              </div>
+              <div>
+                <p className="font-semibold text-base text-gray-900 dark:text-white">{a.title}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed mt-1.5">{a.desc}</p>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+    </motion.section>
+
+  </div>
+);
 
 export default ResumeSection;

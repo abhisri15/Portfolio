@@ -1,46 +1,45 @@
 import React from 'react';
-import { Heart, Code, Coffee } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
-  
+  const year = new Date().getFullYear();
   return (
-    <footer 
-      className="relative mt-20 py-8 bg-gradient-to-r from-white/80 to-white/60 dark:from-dark-100/80 dark:to-dark-200/60 backdrop-blur-sm border-t border-gray-200/50 dark:border-gray-700/50"
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between space-y-4 md:space-y-0">
-          {/* Copyright */}
-          <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-2 text-gray-600 dark:text-gray-400 text-center md:text-left">
-            <span>© {currentYear} Abhikalp Srivastava</span>
-            <span className="hidden md:block">•</span>
-            <span className="flex items-center justify-center space-x-1">
-              <span>Made with</span>
-              <Heart className="w-4 h-4 text-red-500" />
-              <span>and</span>
-              <Code className="w-4 h-4 text-blue-500" />
-            </span>
+    <footer className="relative mt-16 py-6 bg-white/60 dark:bg-dark-100/60 backdrop-blur-sm border-t border-gray-200/40 dark:border-gray-700/40">
+      <div className="container mx-auto px-6">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+
+          {/* Terminal prompt */}
+          <div className="font-mono text-xs text-gray-400 dark:text-gray-500 flex items-center gap-2">
+            <span className="text-accent-500 select-none">$</span>
+            <span>echo <span className="text-green-500 dark:text-green-400">"© {year} Abhikalp Srivastava"</span></span>
+            <span className="animate-pulse">|</span>
           </div>
 
-          {/* Contact */}
-          <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-4 text-sm text-gray-600 dark:text-gray-400 text-center">
-            <a 
-              href="mailto:abhikalp15092003@gmail.com" 
-              className="hover:text-accent-500 dark:hover:text-accent-400 transition-colors duration-300 flex items-center space-x-1"
-            >
-              <span>abhikalp15092003@gmail.com</span>
-            </a>
-            <span className="hidden md:block">•</span>
-            <div className="flex items-center space-x-1">
-              <Coffee className="w-4 h-4" />
-              <span>Bangalore, India</span>
-            </div>
+          {/* Links */}
+          <div className="flex items-center gap-4 text-xs font-mono text-gray-400 dark:text-gray-500">
+            {[
+              { icon: Github,   href: 'https://github.com/abhisri15',                                label: 'GitHub'   },
+              { icon: Linkedin, href: 'https://www.linkedin.com/in/abhikalp-srivastava-00ab4122a/', label: 'LinkedIn' },
+              { icon: Mail,     href: 'mailto:abhikalp15092003@gmail.com',                          label: 'Email'    },
+            ].map(({ icon: Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                className="flex items-center gap-1 hover:text-accent-500 transition-colors duration-200"
+              >
+                <Icon className="w-3.5 h-3.5" />
+                {label}
+              </a>
+            ))}
           </div>
-        </div>
 
-        {/* Decorative Elements */}
-        <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-          <div className="w-2 h-2 bg-accent-500 rounded-full"></div>
+          {/* Built with */}
+          <p className="font-mono text-[10px] text-gray-300 dark:text-gray-600 select-none">
+            built_with(React, TS, Tailwind)
+          </p>
         </div>
       </div>
     </footer>

@@ -1,3 +1,80 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ── Smooth scroll ───────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+/* ── Dot-grid background ─────────────────────────── */
+body {
+  background-image: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.05) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+}
+
+/* ── Scrollbar ───────────────────────────────────── */
+::-webkit-scrollbar          { width: 7px; height: 7px; }
+::-webkit-scrollbar-track    { background: rgba(0,0,0,0.04); }
+::-webkit-scrollbar-thumb    {
+  background: rgba(139, 92, 246, 0.35);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.6); }
+
+/* ── Blinking cursor ─────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink::after {
+  content: '_';
+  display: inline-block;
+  animation: blink 1s step-start infinite;
+  color: inherit;
+}
+
+/* ── Shimmer ─────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* ── Cards ───────────────────────────────────────── */
+.card {
+  @apply bg-white dark:bg-[#141414]
+         rounded-2xl border border-gray-100 dark:border-white/[0.06]
+         shadow-sm transition-all duration-200;
+}
+.card-hover {
+  @apply hover:shadow-md hover:border-gray-200 dark:hover:border-white/[0.11];
+}
+
+/* ── Terminal bar (project cards only) ───────────── */
+.term-bar {
+  @apply flex items-center gap-1.5 px-3 py-2
+         bg-gray-50 dark:bg-[#1a1a1a]
+         border-b border-gray-100 dark:border-white/[0.05];
+}
+.term-dot { @apply w-2.5 h-2.5 rounded-full flex-shrink-0; }
+
+/* ── Gradient text helper ────────────────────────── */
+.gradient-text {
+  @apply bg-gradient-to-r from-violet-500 via-accent-500 to-fuchsia-400 bg-clip-text text-transparent;
+}
+
+/* ── Section box ─────────────────────────────────── */
+.section-box {
+  @apply rounded-3xl p-8 lg:p-10
+         border backdrop-blur-sm;
+  background: rgba(252, 231, 243, 0.15);
+  border-color: rgba(236, 72, 153, 0.08);
+  box-shadow: 0 1px 4px rgba(236, 72, 153, 0.03);
+}
+:is(.dark) .section-box {
+  background: rgba(236, 72, 153, 0.03);
+  border-color: rgba(236, 72, 153, 0.06);
+  box-shadow: none;
+}

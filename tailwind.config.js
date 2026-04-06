@@ -18,21 +18,22 @@ export default {
           900: '#0f172a',
         },
         accent: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
+          50:  '#f5f3ff',
+          100: '#ede9fe',
+          200: '#ddd6fe',
+          300: '#c4b5fd',
+          400: '#a78bfa',
+          500: '#8b5cf6',
+          600: '#7c3aed',
+          700: '#6d28d9',
+          800: '#5b21b6',
+          900: '#4c1d95',
+          950: '#2e1065',
         },
         gradient: {
-          from: '#667eea',
-          via: '#764ba2',
-          to: '#f093fb',
+          from: '#7c3aed',
+          via: '#a78bfa',
+          to: '#c084fc',
         },
         dark: {
           50: '#1a1a2e',
@@ -61,6 +62,16 @@ export default {
           'Arial',
           'sans-serif',
         ],
+        mono: [
+          'JetBrains Mono',
+          'Fira Code',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
+        ],
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
@@ -77,6 +88,7 @@ export default {
         'pulse-slow': 'pulse 3s infinite',
         'float': 'float 6s ease-in-out infinite',
         'glow': 'glow 2s ease-in-out infinite alternate',
+        'shimmer': 'shimmer 1.5s infinite linear',
       },
       keyframes: {
         fadeIn: {
@@ -102,6 +114,10 @@ export default {
         glow: {
           '0%': { boxShadow: '0 0 20px rgba(14, 165, 233, 0.3)' },
           '100%': { boxShadow: '0 0 30px rgba(14, 165, 233, 0.6)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
         },
       },
       backdropBlur: {
