@@ -1,86 +1,82 @@
-# Abhikalp Srivastava – Portfolio
+# Abhikalp Srivastava — Portfolio
 
-Welcome to my personal portfolio website!  
-This site showcases my journey as a Computer Science student, my work in artificial intelligence and machine learning, and a collection of my projects, achievements, and blog posts.
+Personal portfolio site for **Abhikalp Srivastava**, Software Engineer at UKG (Pune), focused on backend systems, AI / ML, and production pipelines. B.Tech CSE, IIIT Bhubaneswar.
 
-## 🌟 Features
+Single-page layout: sticky hero sidebar, scrollable sections (About, Resume, Projects, Blog, Contact), light/dark theme, and a vertical section tracker on desktop.
 
-- **Interactive Portfolio:** Explore my Machine Learning, Data Science, Web, and Research projects.
-- **Resume Section:** View my professional experience, education, skills, and achievements.
-- **About Me:** Learn about my story, philosophy, and fun facts.
-- **Contact Form:** Easily get in touch for collaborations or questions.
-- **Modern UI:** Built with React, TypeScript, Tailwind CSS, and Vite for a fast, responsive experience.
-- **Dark Mode:** Seamless light/dark theme toggle.
+## Screenshots
 
-## 🚀 Tech Stack
+| Dark mode | Light mode |
+| :---: | :---: |
+| ![Dark mode](docs/screenshots/dark-mode.png) | ![Light mode](docs/screenshots/light-mode.png) |
 
-- **Frontend:** React, TypeScript, Tailwind CSS, Framer Motion
-- **Build Tool:** Vite
-- **Backend (API):** Flask (for contact form and blog API)
-- **Deployment:** Easily deployable to Vercel, Netlify, or your own server
+## Features
 
-## 📦 Getting Started
+- **Split layout:** Sticky left panel with profile, bio, CTAs, quick stats, and section navigation.
+- **Sections:** About Me, My Resume, My Projects (filterable), My Blog, Get in Touch.
+- **Visual polish:** Violet accent theme, soft pink-tinted section panels, Framer Motion transitions.
+- **Scroll UX:** Top progress bar and a vertical rail with an amber highlight that tracks the active section (desktop).
+- **Dark mode:** Theme toggle (top-right on desktop).
+- **Contact:** EmailJS-powered form (configure your own service in `ContactSection.tsx`).
+
+## Tech stack
+
+- React 18, TypeScript, Vite 5  
+- Tailwind CSS, Framer Motion  
+- React Router (where used), Lucide icons  
+- Optional: Flask (`app.py`) if you extend with a local API  
+
+## Getting started
 
 ### Prerequisites
 
-- Node.js (v18+ recommended)
-- npm or yarn
+- Node.js 18+  
+- npm (or yarn / pnpm)  
 
-### Installation
+### Install and run
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/abhisri15/portfolio.git
-   cd portfolio
-   ```
+```bash
+git clone https://github.com/abhisri15/Portfolio.git
+cd Portfolio
+npm install
+npm run dev
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+Open [http://localhost:5173](http://localhost:5173).
 
-3. **Start the development server:**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-4. **Open your browser:**
-   - Visit [http://localhost:5173](http://localhost:5173) to view the site.
-
-### Building for Production
+### Production build
 
 ```bash
 npm run build
-# or
-yarn build
+npm run preview   # optional: test the dist/ output locally
 ```
-The static files will be generated in the `dist/` directory.
 
-### Running the Flask Backend (for contact/blog API)
+Output is in `dist/`.
+
+### Optional API
 
 ```bash
-python app.py
+npm run start-api   # runs python app.py
 ```
-Make sure Python and Flask are installed.
 
-## 📝 Customization
+## Customizing content
 
-- **Projects, Skills, and Data:**  
-  Edit files in `src/data/` and `src/components/sections/` to update your content.
-- **Styling:**  
-  Tailwind CSS makes it easy to tweak colors and layouts in `src/index.css` and component files.
+| What | Where |
+|------|--------|
+| Education | `src/data/educationData.ts` |
+| Projects | `src/data/projectsData.ts` |
+| Resume copy, experience, skills | `src/components/sections/ResumeSection.tsx` |
+| About, blog posts | `src/components/sections/AboutSection.tsx`, `BlogSection.tsx` |
+| Theme / section chrome | `tailwind.config.js`, `src/index.css` |
+| Layout & navigation | `src/pages/HomePage.tsx` |
 
-## 📄 License
+## License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is open source under the [MIT License](LICENSE).
 
 ---
 
-**Made with ❤️ by Abhikalp Srivastava**
+**Abhikalp Srivastava**
 
-- [LinkedIn](https://www.linkedin.com/in/abhikalp-srivastava-00ab4122a/)
+- [LinkedIn](https://www.linkedin.com/in/abhikalp-srivastava-00ab4122a/)  
 - [GitHub](https://github.com/abhisri15)
