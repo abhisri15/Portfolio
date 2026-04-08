@@ -62,10 +62,11 @@ const skillGroups = [
 ];
 
 const awards = [
-  { icon: Trophy, title: 'UKG Celebrate U Award (Bronze) ×2', desc: 'Team ranked 2nd globally (1000+ teams) in UKG Innovation Hackathon (w/ Tesla) for agentic AI solution.' },
-  { icon: Star,   title: 'NXP Cheers for Peers Award ×2',     desc: 'Cross-team collaboration and automation saving 200+ engineer-hours.' },
-  { icon: Award,  title: "Top 3 – HackFest'23 ML Hackathon",  desc: 'Top 3 out of 100+ competing teams.' },
-  { icon: ExternalLink, title: 'IEEE-Published Researcher',   desc: 'CNN-based plant disease detection; ESIC 2024 International Conference.' },
+  { icon: Trophy, title: 'UKG × Tesla AI Innovation Hackathon', desc: 'Ranked 2nd globally (1000+ teams) for an agentic AI reconciliation solution built with n8n, RAG, and LLMs.' },
+  { icon: Star,   title: 'UKG Celebrate U Award (Bronze) ×2',   desc: 'Recognized for outstanding contributions to production systems and cross-team impact.' },
+  { icon: Star,   title: 'NXP Cheers for Peers Award ×2',       desc: 'Cross-team collaboration and automation saving 200+ engineer-hours.' },
+  { icon: Award,  title: "Top 3 – HackFest'23 ML Hackathon",    desc: 'Top 3 out of 100+ competing teams.' },
+  { icon: ExternalLink, title: 'IEEE-Published Researcher',     desc: 'CNN-based plant disease detection; ESIC 2024 International Conference.' },
 ];
 
 const fadeUp = (delay = 0) => ({

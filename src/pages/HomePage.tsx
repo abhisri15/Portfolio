@@ -189,7 +189,7 @@ export default function HomePage() {
             transition={{ duration: 0.65 }}
           >
             {/* Profile image */}
-            <div className="relative w-[100px] h-[100px] flex-shrink-0">
+            <div className="relative w-[130px] h-[130px] flex-shrink-0">
               <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-accent-400/20 to-fuchsia-400/15 blur-xl pointer-events-none" />
               <div className="relative w-full h-full rounded-2xl overflow-hidden ring-[3px] ring-accent-400/30 shadow-2xl shadow-accent-500/20">
                 <img
