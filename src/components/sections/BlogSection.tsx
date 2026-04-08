@@ -49,13 +49,13 @@ const posts: BlogPost[] = [
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
 const BlogSection = () => (
-  <div className="space-y-10">
+  <div className="space-y-7">
 
     {/* Header */}
-    <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="space-y-2">
+    <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="space-y-1.5">
       <p className="font-mono text-xs text-accent-500/60 dark:text-accent-400/50 select-none">// articles.md</p>
-      <h2 className="text-5xl font-bold text-gray-900 dark:text-white">My Blog</h2>
-      <p className="text-base text-gray-500 dark:text-gray-400 max-w-xl">
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Blog</h2>
+      <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">
         Technical articles on ML, deep learning, and software engineering — published on OpenGenus IQ.
       </p>
       <a

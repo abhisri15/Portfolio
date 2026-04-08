@@ -75,23 +75,23 @@ const fadeUp = (delay = 0) => ({
 });
 
 const SectionLabel = ({ icon: Icon, title, comment }: { icon: React.FC<{className?:string}>, title: string, comment: string }) => (
-  <div className="flex items-center gap-3 mb-6">
-    <div className="w-9 h-9 rounded-lg bg-accent-500/10 dark:bg-accent-500/15 flex items-center justify-center flex-shrink-0">
-      <Icon className="w-4.5 h-4.5 text-accent-500" />
+  <div className="flex items-center gap-2.5 mb-4">
+    <div className="w-7 h-7 rounded-lg bg-accent-500/10 dark:bg-accent-500/15 flex items-center justify-center flex-shrink-0">
+      <Icon className="w-3.5 h-3.5 text-accent-500" />
     </div>
-    <h3 className="font-bold text-2xl text-gray-900 dark:text-white">{title}</h3>
+    <h3 className="font-bold text-lg text-gray-900 dark:text-white">{title}</h3>
     <span className="font-mono text-xs text-gray-400 dark:text-gray-600 select-none">{comment}</span>
   </div>
 );
 
 const ResumeSection = () => (
-  <div className="space-y-14">
+  <div className="space-y-10">
 
     {/* Header */}
-    <motion.div {...fadeUp()} className="space-y-4">
+    <motion.div {...fadeUp()} className="space-y-3">
       <p className="font-mono text-xs text-accent-500/60 dark:text-accent-400/50 select-none">// resume.json</p>
-      <h2 className="text-5xl font-bold text-gray-900 dark:text-white">My Resume</h2>
-      <p className="text-base text-gray-500 dark:text-gray-400 max-w-xl">Professional journey, skills, and achievements.</p>
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Resume</h2>
+      <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">Professional journey, skills, and achievements.</p>
       <a
         href={RESUME_LINK}
         target="_blank"

@@ -133,10 +133,10 @@ const ContactSection = () => {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         <p className="font-mono text-xs text-accent-500/60 dark:text-accent-400/50 select-none">// contact.init()</p>
-        <h2 className="text-5xl font-bold text-gray-900 dark:text-white">Get In Touch</h2>
-        <p className="text-base text-gray-500 dark:text-gray-400 max-w-xl">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Get In Touch</h2>
+        <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">
           Have a question or want to collaborate? I'd love to hear from you.
         </p>
       </div>

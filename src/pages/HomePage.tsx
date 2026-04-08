@@ -171,25 +171,26 @@ export default function HomePage() {
       </header>
 
       {/* ── Split layout ──────────────────────── */}
-      <div className="max-w-[1440px] mx-auto lg:flex lg:items-start">
+      <div className="max-w-[1320px] mx-auto lg:flex lg:items-start">
 
         {/* ══ LEFT PANEL ══════════════════════════ */}
         <aside className="
-          lg:sticky lg:top-0 lg:h-screen lg:w-[520px] lg:flex-shrink-0
-          lg:flex lg:flex-col lg:py-14 lg:pl-12 lg:pr-10
-          px-6 pt-10 pb-8
+          lg:sticky lg:top-0 lg:h-screen lg:w-[380px] lg:flex-shrink-0
+          lg:flex lg:flex-col lg:py-7 lg:pl-7 lg:pr-5
+          lg:overflow-y-auto lg:scrollbar-hide
+          px-5 pt-7 pb-5
         ">
 
           {/* ─ Hero block ───── */}
           <motion.div
-            className="flex-1 flex flex-col gap-6"
+            className="flex-1 flex flex-col gap-3 lg:gap-3.5"
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
           >
             {/* Profile image */}
-            <div className="relative w-[220px] h-[220px] flex-shrink-0">
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-accent-400/20 to-fuchsia-400/15 blur-2xl pointer-events-none" />
+            <div className="relative w-[100px] h-[100px] flex-shrink-0">
+              <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-accent-400/20 to-fuchsia-400/15 blur-xl pointer-events-none" />
               <div className="relative w-full h-full rounded-2xl overflow-hidden ring-[3px] ring-accent-400/30 shadow-2xl shadow-accent-500/20">
                 <img
                   src={theme === 'dark' ? '/1.jpeg' : '/2.jpeg'}
@@ -203,25 +204,25 @@ export default function HomePage() {
             </div>
 
             {/* Status */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.07] w-fit shadow-sm">
-              <span className="relative flex h-2.5 w-2.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.07] w-fit shadow-sm">
+              <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="font-mono text-sm text-gray-600 dark:text-gray-400">SWE @ UKG · Pune</span>
+              <span className="font-mono text-xs text-gray-600 dark:text-gray-400">SWE @ UKG · Pune</span>
             </div>
 
             {/* Name */}
             <div>
               <h1 className="font-bold leading-[1.08] tracking-tight">
-                <span className="block text-6xl lg:text-[4.2rem] text-gray-900 dark:text-white">Abhikalp</span>
-                <span className="block text-6xl lg:text-[4.2rem] gradient-text">Srivastava</span>
+                <span className="block text-3xl lg:text-[2.4rem] text-gray-900 dark:text-white">Abhikalp</span>
+                <span className="block text-3xl lg:text-[2.4rem] gradient-text">Srivastava</span>
               </h1>
             </div>
 
             {/* Animated role */}
-            <div className="flex items-center gap-2.5 h-8">
-              <span className="font-mono text-accent-500 text-lg select-none">$</span>
+            <div className="flex items-center gap-2 h-6">
+              <span className="font-mono text-accent-500 text-sm select-none">$</span>
               <AnimatePresence mode="wait">
                 <motion.span
                   key={titleIdx}
@@ -229,7 +230,7 @@ export default function HomePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -5 }}
                   transition={{ duration: 0.18 }}
-                  className="font-mono text-lg text-gray-600 dark:text-gray-400 cursor-blink"
+                  className="font-mono text-sm text-gray-600 dark:text-gray-400 cursor-blink"
                 >
                   {titles[titleIdx]}
                 </motion.span>
@@ -237,47 +238,34 @@ export default function HomePage() {
             </div>
 
             {/* Bio */}
-            <p className="text-[1.05rem] text-gray-500 dark:text-gray-400 leading-relaxed max-w-[400px]">
+            <p className="text-[13px] text-gray-500 dark:text-gray-400 leading-relaxed max-w-[280px]">
               Building production-grade backend systems and agentic AI pipelines at UKG.
               B.Tech CSE · IIIT Bhubaneswar · CGPA&nbsp;9.27.
             </p>
 
             {/* CTA links */}
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2">
               <a
                 href="https://drive.google.com/file/d/1xvys5_d_xIXIQPj0ZjBuZjKI0kFbvvXN/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-500 hover:bg-accent-600 text-white text-sm font-mono rounded-xl shadow-lg shadow-accent-500/25 transition-all duration-200"
+                className="inline-flex items-center gap-1.5 px-4 py-2 bg-accent-500 hover:bg-accent-600 text-white text-xs font-mono rounded-lg shadow-md shadow-accent-500/25 transition-all duration-200"
               >
-                View Resume <ArrowUpRight className="w-4 h-4" />
+                View Resume <ArrowUpRight className="w-3 h-3" />
               </a>
               <button
                 onClick={() => scrollTo('contact')}
-                className="inline-flex items-center gap-2 px-6 py-3 text-sm font-mono text-gray-600 dark:text-gray-400 rounded-xl border border-gray-200 dark:border-white/[0.08] hover:border-accent-400/50 hover:text-accent-600 dark:hover:text-accent-400 transition-all duration-200"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono text-gray-600 dark:text-gray-400 rounded-lg border border-gray-200 dark:border-white/[0.08] hover:border-accent-400/50 hover:text-accent-600 dark:hover:text-accent-400 transition-all duration-200"
               >
                 Say Hello
               </button>
             </div>
 
-            {/* Quick stats */}
-            <div className="grid grid-cols-3 gap-4 pt-3">
-              {[
-                { v: '9.27', l: 'CGPA'       },
-                { v: '15+',  l: 'Projects'   },
-                { v: '5+',   l: 'Awards'     },
-              ].map(s => (
-                <div key={s.l} className="card card-hover text-center py-6 px-3">
-                  <div className="font-mono text-3xl font-bold text-accent-600 dark:text-accent-400">{s.v}</div>
-                  <div className="font-mono text-xs text-gray-400 uppercase tracking-widest mt-1.5">{s.l}</div>
-                </div>
-              ))}
-            </div>
           </motion.div>
 
           {/* ─ Nav (desktop only) ───── */}
           <motion.nav
-            className="hidden lg:flex flex-col gap-1.5 pt-8 pb-6"
+            className="hidden lg:flex flex-col gap-1 pt-6 pb-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.35, duration: 0.5 }}
@@ -286,7 +274,7 @@ export default function HomePage() {
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
-                className="group flex items-center gap-4 py-2 text-left"
+                className="group flex items-center gap-3 py-1.5 text-left"
               >
                 {/* Animated line */}
                 <div className={`h-[1.5px] rounded-full transition-all duration-300 ${
@@ -294,7 +282,7 @@ export default function HomePage() {
                     ? 'w-12 bg-accent-500'
                     : 'w-5 bg-gray-300 dark:bg-gray-700 group-hover:w-8 group-hover:bg-gray-400 dark:group-hover:bg-gray-500'
                 }`} />
-                <span className={`font-mono text-xs tracking-[0.12em] uppercase transition-all duration-200 ${
+                <span className={`font-mono text-[11px] tracking-[0.12em] uppercase transition-all duration-200 ${
                   active === id
                     ? 'text-accent-600 dark:text-accent-400 font-semibold'
                     : 'text-gray-400 dark:text-gray-600 group-hover:text-gray-700 dark:group-hover:text-gray-300'
@@ -388,23 +376,23 @@ export default function HomePage() {
             )}
           </div>
 
-          <section id="about" className="px-6 lg:px-14 py-16 lg:py-20">
+          <section id="about" className="px-5 lg:px-8 py-10 lg:py-12">
             <div className="section-box"><AboutSection /></div>
           </section>
           <Divider />
-          <section id="resume" className="px-6 lg:px-14 py-16 lg:py-20">
+          <section id="resume" className="px-5 lg:px-8 py-10 lg:py-12">
             <div className="section-box"><ResumeSection /></div>
           </section>
           <Divider />
-          <section id="portfolio" className="px-6 lg:px-14 py-16 lg:py-20">
+          <section id="portfolio" className="px-5 lg:px-8 py-10 lg:py-12">
             <div className="section-box"><Suspense fallback={<Spinner />}><PortfolioSection /></Suspense></div>
           </section>
           <Divider />
-          <section id="blog" className="px-6 lg:px-14 py-16 lg:py-20">
+          <section id="blog" className="px-5 lg:px-8 py-10 lg:py-12">
             <div className="section-box"><Suspense fallback={<Spinner />}><BlogSection /></Suspense></div>
           </section>
           <Divider />
-          <section id="contact" className="px-6 lg:px-14 py-16 lg:py-20">
+          <section id="contact" className="px-5 lg:px-8 py-10 lg:py-12">
             <div className="section-box"><ContactSection /></div>
           </section>
 

@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { Github, Linkedin, BookOpen, BarChart2 } from 'lucide-react';
 
 const interests = [
-  'Machine Learning', 'Deep Learning', 'Computer Vision', 'NLP',
-  'Cloud Computing', 'Backend Systems', 'System Design', 'Generative AI', 'LLMs & RAG', 'MLOps',
+  'Machine Learning', 'Agentic AI', 'LLMs & RAG', 'Backend Systems',
+  'System Design', 'Microservices', 'Cloud & DevOps',
 ];
 
 const profiles = [
@@ -28,13 +28,13 @@ const fadeUp = (delay = 0) => ({
 });
 
 const AboutSection = () => (
-  <div className="space-y-10">
+  <div className="space-y-7">
 
     {/* Header */}
     <motion.div {...fadeUp()} className="space-y-2">
       <p className="font-mono text-xs text-accent-500/60 dark:text-accent-400/50 select-none">// who_am_i.ts</p>
-      <h2 className="text-5xl font-bold text-gray-900 dark:text-white">About Me</h2>
-      <p className="text-base text-gray-500 dark:text-gray-400 max-w-2xl">
+      <h2 className="text-2xl font-bold text-gray-900 dark:text-white">About Me</h2>
+      <p className="text-sm text-gray-500 dark:text-gray-400 max-w-2xl">
         Software Engineer at UKG — building systems that scale and models that learn.
       </p>
     </motion.div>
@@ -42,9 +42,9 @@ const AboutSection = () => (
     {/* Stats strip */}
     <motion.div {...fadeUp(0.1)} className="grid grid-cols-2 md:grid-cols-4 gap-3">
       {stats.map(s => (
-        <div key={s.label} className="card card-hover text-center py-6">
-          <div className="font-mono text-3xl font-bold text-accent-600 dark:text-accent-400">{s.value}</div>
-          <div className="text-sm text-gray-500 dark:text-gray-400 mt-1">{s.label}</div>
+        <div key={s.label} className="card card-hover text-center py-4">
+          <div className="font-mono text-2xl font-bold text-accent-600 dark:text-accent-400">{s.value}</div>
+          <div className="text-xs text-gray-500 dark:text-gray-400 mt-1">{s.label}</div>
         </div>
       ))}
     </motion.div>
@@ -55,12 +55,12 @@ const AboutSection = () => (
       {/* Story - 2 cols */}
       <motion.div {...fadeUp(0.15)} className="lg:col-span-2 space-y-5">
 
-        <div className="card p-6 space-y-4">
+        <div className="card p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-semibold text-gray-900 dark:text-white">My Story</h3>
             <span className="font-mono text-[10px] text-gray-400 dark:text-gray-600 select-none">story.md</span>
           </div>
-          <div className="space-y-3 text-base text-gray-500 dark:text-gray-400 leading-relaxed">
+          <div className="space-y-2.5 text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
             <p>
               I'm <span className="text-gray-900 dark:text-white font-medium">Abhikalp Srivastava</span> — Software Engineer at{' '}
               <span className="text-accent-600 dark:text-accent-400 font-medium">UKG</span> in Pune, and a B.Tech CSE graduate
@@ -79,9 +79,9 @@ const AboutSection = () => (
         </div>
 
         {/* Philosophy */}
-        <div className="card p-6">
-          <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Philosophy</h3>
-          <blockquote className="border-l-2 border-accent-400 pl-4 text-base text-gray-500 dark:text-gray-400 italic leading-relaxed">
+        <div className="card p-5">
+          <h3 className="font-semibold text-sm text-gray-900 dark:text-white mb-2">Philosophy</h3>
+          <blockquote className="border-l-2 border-accent-400 pl-3 text-sm text-gray-500 dark:text-gray-400 italic leading-relaxed">
             "Technology should be a force for good — making complex problems simple and impossible things achievable.
             Every line of code is a step toward a smarter, more connected future."
           </blockquote>

@@ -20,13 +20,13 @@ const PortfolioSection = () => {
     : projectsData.filter(p => p.technologies.some(t => (tagMap[active] ?? []).includes(t)));
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
 
       {/* Header */}
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="space-y-2">
+      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="space-y-1.5">
         <p className="font-mono text-xs text-accent-500/60 dark:text-accent-400/50 select-none">// projects[]</p>
-        <h2 className="text-5xl font-bold text-gray-900 dark:text-white">My Projects</h2>
-        <p className="text-base text-gray-500 dark:text-gray-400 max-w-xl">
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Projects</h2>
+        <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">
           Technical projects across ML, AI, backend systems, and research.
         </p>
       </motion.div>
