@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Download, Briefcase, GraduationCap, Award, Code, Calendar, MapPin, ExternalLink, Trophy, Star } from 'lucide-react';
 import { educationData } from '../../data/educationData';
 
-const RESUME_LINK = 'https://drive.google.com/file/d/1xvys5_d_xIXIQPj0ZjBuZjKI0kFbvvXN/view?usp=sharing';
+const RESUME_LINK = 'https://drive.google.com/file/d/1GSVaicSiq2d1wvDKLEsF-aAPlbz7uK6e/view?usp=sharing';
 
 const experiences = [
   {

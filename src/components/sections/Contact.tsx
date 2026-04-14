@@ -161,7 +161,7 @@ const ContactSection = () => {
                   </svg>
                 </a>
                 <a 
-                  href="https://drive.google.com/file/d/1fMzc-2nRgIr2Aqlw3ZVnuvgpKZ1TIGJd/view" 
+                  href="https://drive.google.com/file/d/1GSVaicSiq2d1wvDKLEsF-aAPlbz7uK6e/view?usp=sharing"
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="bg-green-500 text-primary-500 p-3 rounded-full hover:bg-green-600 transition-colors"

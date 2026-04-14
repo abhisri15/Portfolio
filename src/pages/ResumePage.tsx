@@ -134,7 +134,7 @@ const ResumePage = () => {
                 <p>
                   <span className="font-medium">Resume:</span>
                   <a
-                    href="https://drive.google.com/file/d/1fMzc-2nRgIr2Aqlw3ZVnuvgpKZ1TIGJd/view"
+                    href="https://drive.google.com/file/d/1GSVaicSiq2d1wvDKLEsF-aAPlbz7uK6e/view?usp=sharing"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ml-1 text-accent-500 hover:underline"

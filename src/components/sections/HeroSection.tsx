@@ -96,7 +96,7 @@ const HeroSection = () => {
         {/* CTA row */}
         <div className="flex flex-wrap items-center gap-3">
           <a
-            href="https://drive.google.com/file/d/1xvys5_d_xIXIQPj0ZjBuZjKI0kFbvvXN/view?usp=sharing"
+            href="https://drive.google.com/file/d/1GSVaicSiq2d1wvDKLEsF-aAPlbz7uK6e/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent-500 hover:bg-accent-600 text-white text-sm font-medium rounded-lg shadow-md shadow-accent-500/20 hover:shadow-accent-500/30 transition-all duration-200"

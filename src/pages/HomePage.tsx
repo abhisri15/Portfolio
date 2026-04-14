@@ -246,7 +246,7 @@ export default function HomePage() {
             {/* CTA links */}
             <div className="flex flex-wrap gap-2">
               <a
-                href="https://drive.google.com/file/d/1xvys5_d_xIXIQPj0ZjBuZjKI0kFbvvXN/view?usp=sharing"
+                href="https://drive.google.com/file/d/1GSVaicSiq2d1wvDKLEsF-aAPlbz7uK6e/view?usp=sharing"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-accent-500 hover:bg-accent-600 text-white text-xs font-mono rounded-lg shadow-md shadow-accent-500/25 transition-all duration-200"
