@@ -2,16 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <link rel="preload" as="image" href="/profile.webp" type="image/webp" />
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhikalp Srivastava | Portfolio</title>
-    <meta name="description" content="Portfolio of Abhikalp Srivastava - Computer Science Engineer, ML Enthusiast, and Software Developer">
-    <!-- Add Inter font from Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <title>Abhikalp Srivastava | Software Engineer · Backend & AI</title>
+    <meta name="description" content="Abhikalp Srivastava, Software Engineer at UKG building Java backend services for a payroll engine serving ~8M employees, plus production AI tooling (LLMs, RAG, agentic pipelines). B.Tech CSE, IIIT Bhubaneswar (CGPA 9.27)." />
+    <meta name="theme-color" content="#f8f8f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Abhikalp Srivastava | Software Engineer · Backend & AI" />
+    <meta property="og:description" content="Java backend systems, distributed services, and production AI pipelines. SWE @ UKG · IIIT Bhubaneswar." />
+    <meta property="og:url" content="https://abhikalpsri-portfolio.netlify.app" />
+    <meta property="og:image" content="https://abhikalpsri-portfolio.netlify.app/profile.webp" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://abhikalpsri-portfolio.netlify.app" />
+
+    <!-- Apply saved / system theme before first paint (prevents a light→dark flash) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-[#f8f8f9] dark:bg-[#080808] text-gray-900 dark:text-gray-100 transition-colors duration-300 min-h-screen">
+    <noscript>Abhikalp Srivastava, Software Engineer (Backend &amp; AI). Please enable JavaScript to view this portfolio.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

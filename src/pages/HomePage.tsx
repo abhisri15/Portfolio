@@ -1,29 +1,34 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect, useRef, useCallback, Suspense, lazy, memo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Github, Linkedin, Mail, Sun, Moon, Menu, X, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { Github, Linkedin, Mail, Sun, Moon, Menu, X, ArrowUpRight, Code2 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import AboutSection from '../components/sections/AboutSection';
-import ResumeSection from '../components/sections/ResumeSection';
-import ContactSection from '../components/sections/ContactSection';
+import AboutSectionBase from '../components/sections/AboutSection';
+import ResumeSectionBase from '../components/sections/ResumeSection';
+import ContactSectionBase from '../components/sections/ContactSection';
 import ErrorBoundary from '../components/utils/ErrorBoundary';
+import { RESUME_URL, EMAIL, LINKS } from '../data/site';
 
-const PortfolioSection = lazy(() => import('../components/sections/PortfolioSection'));
-const BlogSection     = lazy(() => import('../components/sections/BlogSection'));
+// Sections take no props, so memo() keeps them from re-rendering when the shell's
+// scroll-spy state changes.
+const AboutSection     = memo(AboutSectionBase);
+const ResumeSection    = memo(ResumeSectionBase);
+const ContactSection   = memo(ContactSectionBase);
+const PortfolioSection = memo(lazy(() => import('../components/sections/PortfolioSection')));
 
 const navItems = [
-  { id: 'about',     label: 'About',   num: '01' },
-  { id: 'resume',    label: 'Resume',  num: '02' },
-  { id: 'portfolio', label: 'Work',    num: '03' },
-  { id: 'blog',      label: 'Blog',    num: '04' },
-  { id: 'contact',   label: 'Contact', num: '05' },
+  { id: 'about',     label: 'About',    num: '01' },
+  { id: 'resume',    label: 'Resume',   num: '02' },
+  { id: 'portfolio', label: 'Projects', num: '03' },
+  { id: 'contact',   label: 'Contact',  num: '04' },
 ];
 
-const titles   = ['Software Engineer', 'AI / ML Engineer', 'Backend Developer'];
+const titles = ['Software Engineer', 'Backend · Distributed Systems', 'AI / ML Engineer'];
 
 const socials = [
-  { icon: Github,   href: 'https://github.com/abhisri15',                               label: 'GitHub'   },
-  { icon: Linkedin, href: 'https://www.linkedin.com/in/abhikalp-srivastava-00ab4122a/', label: 'LinkedIn' },
-  { icon: Mail,     href: 'mailto:abhikalp15092003@gmail.com',                          label: 'Email'    },
+  { icon: Github,   href: LINKS.github,      label: 'GitHub'   },
+  { icon: Linkedin, href: LINKS.linkedin,    label: 'LinkedIn' },
+  { icon: Code2,    href: LINKS.leetcode,    label: 'LeetCode' },
+  { icon: Mail,     href: `mailto:${EMAIL}`, label: 'Email'    },
 ];
 
 const Spinner = () => (
@@ -32,69 +37,101 @@ const Spinner = () => (
   </div>
 );
 
-const Divider = () => (
-  <div className="border-t border-gray-100 dark:border-white/[0.04]" />
-);
+/* Owns its own timer so the rest of the page doesn't re-render every 3s. */
+const RotatingTitle = () => {
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setIdx(p => (p + 1) % titles.length), 3000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div className="flex items-center gap-2 h-6">
+      <span className="font-mono text-accent-500 text-sm select-none">$</span>
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={idx}
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -5 }}
+          transition={{ duration: 0.18 }}
+          className="font-mono text-sm text-gray-700 dark:text-gray-300 cursor-blink"
+        >
+          {titles[idx]}
+        </motion.span>
+      </AnimatePresence>
+    </div>
+  );
+};
 
 export default function HomePage() {
   const { theme, toggleTheme } = useTheme();
-  const [active,       setActive]       = useState('about');
-  const [titleIdx,     setTitleIdx]     = useState(0);
-  const [progress,     setProgress]     = useState(0);
-  const [menuOpen,     setMenuOpen]     = useState(false);
+  const [active,   setActive]   = useState('about');
+  const [menuOpen, setMenuOpen] = useState(false);
   const [sectionPositions, setSectionPositions] = useState<Record<string, number>>({});
+  const progressRef = useRef<HTMLDivElement>(null);
+  const mainRef     = useRef<HTMLElement>(null);
 
-  /* Preload images */
-  useEffect(() => {
-    ['1', '2'].forEach(n => { const i = new window.Image(); i.src = `/${n}.jpeg`; });
+  /* Section positions (as % of <main>) only change on layout, not on scroll. */
+  const measure = useCallback(() => {
+    const mainEl = mainRef.current;
+    if (!mainEl) return;
+    const mainTop = mainEl.getBoundingClientRect().top;
+    const h = mainEl.scrollHeight || 1;
+    const positions: Record<string, number> = {};
+    navItems.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) positions[id] = ((el.getBoundingClientRect().top - mainTop + 80) / h) * 100;
+    });
+    setSectionPositions(positions);
   }, []);
 
-  /* Title cycling */
   useEffect(() => {
-    const id = setInterval(() => setTitleIdx(p => (p + 1) % titles.length), 3000);
-    return () => clearInterval(id);
-  }, []);
+    measure();
+    const ro = new ResizeObserver(() => measure());
+    if (mainRef.current) ro.observe(mainRef.current);
+    return () => ro.disconnect();
+  }, [measure]);
 
-  /* Scroll progress + spy + section position tracking */
+  /* Scroll progress + scroll-spy, throttled to one update per frame. */
   useEffect(() => {
-    const onScroll = () => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
       const total = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
+      const p = total > 0 ? window.scrollY / total : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${p})`;
 
-      const positions: Record<string, number> = {};
-      const mainEl = document.querySelector('main');
-      if (mainEl) {
-        const mainRect = mainEl.getBoundingClientRect();
-        const mainHeight = mainEl.scrollHeight;
-        navItems.forEach(({ id }) => {
-          const el = document.getElementById(id);
-          if (el) {
-            const elRect = el.getBoundingClientRect();
-            const headingOffset = 80;
-            const elTop = elRect.top + headingOffset - mainRect.top + mainEl.offsetTop;
-            positions[id] = (elTop / mainHeight) * 100;
-          }
-        });
-        setSectionPositions(positions);
-      }
-
+      let current = 'about';
       for (let i = navItems.length - 1; i >= 0; i--) {
         const el = document.getElementById(navItems[i].id);
         if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.45) {
-          setActive(navItems[i].id);
-          return;
+          current = navItems[i].id;
+          break;
         }
       }
-      setActive('about');
+      // At the very bottom, the last section is active even if it is short.
+      if (total > 0 && window.scrollY >= total - 4) current = navItems[navItems.length - 1].id;
+      setActive(prev => (prev === current ? prev : current));
     };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    setMenuOpen(false);
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    // The mobile menu's collapse animation cancels an in-flight smooth scroll,
+    // so close it first and scroll once it has finished.
+    if (menuOpen) {
+      setMenuOpen(false);
+      setTimeout(go, 220);
+      return;
+    }
+    go();
   };
 
   return (
@@ -102,20 +139,18 @@ export default function HomePage() {
 
       {/* ── Top scroll-progress bar ───────────── */}
       <div
-        className="fixed top-0 left-0 h-[2px] z-[200] transition-all duration-75"
-        style={{
-          width: `${progress}%`,
-          background: 'linear-gradient(90deg, #8b5cf6, #c084fc, #f472b6)',
-        }}
+        ref={progressRef}
+        className="fixed top-0 left-0 w-full h-[2px] z-[200] origin-left will-change-transform"
+        style={{ transform: 'scaleX(0)', background: 'linear-gradient(90deg, #8b5cf6, #c084fc, #f472b6)' }}
       />
 
-      {/* ── Fixed theme toggle (top-right) ───── */}
+      {/* ── Fixed theme toggle (desktop) ─────── */}
       <button
         onClick={toggleTheme}
-        className="fixed top-4 right-4 z-[201] hidden lg:flex items-center justify-center w-11 h-11 rounded-xl bg-white/80 dark:bg-white/[0.07] border border-gray-200/60 dark:border-white/[0.08] shadow-lg shadow-accent-500/10 hover:shadow-accent-500/20 hover:border-accent-400/50 text-gray-500 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400 backdrop-blur-md transition-all duration-200"
-        aria-label="Toggle theme"
+        className="fixed top-4 right-4 z-[201] hidden lg:flex items-center justify-center w-11 h-11 rounded-xl bg-white dark:bg-[#151518] border border-gray-200 dark:border-white/[0.12] shadow-lg shadow-accent-500/10 hover:border-accent-400/60 text-gray-600 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors duration-200"
+        aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       >
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {theme === 'dark' ? (
             <motion.div key="sun" initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }} transition={{ duration: 0.15 }}>
               <Sun className="w-5 h-5" />
@@ -129,43 +164,53 @@ export default function HomePage() {
       </button>
 
       {/* ── Mobile header ─────────────────────── */}
-      <header className="lg:hidden sticky top-0 z-50 bg-[#f8f8f9]/90 dark:bg-[#080808]/90 backdrop-blur border-b border-gray-100 dark:border-white/[0.04]">
-        <div className="flex items-center justify-between px-5 h-14">
-          <span className="font-mono font-bold text-sm text-gray-900 dark:text-white">
+      <header className="lg:hidden sticky top-0 z-50 bg-[#f8f8f9]/95 dark:bg-[#080808]/95 border-b border-gray-200 dark:border-white/[0.08]">
+        <div className="flex items-center justify-between px-4 h-14">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="font-mono font-bold text-sm text-gray-900 dark:text-white">
             Abhikalp<span className="text-accent-500">.</span>dev
-          </span>
+          </button>
           <div className="flex items-center gap-1">
-            <button onClick={toggleTheme} className="p-2 rounded-lg text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            <button
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="p-2.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
+            >
+              {theme === 'dark' ? <Sun className="w-[18px] h-[18px]" /> : <Moon className="w-[18px] h-[18px]" />}
             </button>
-            <button onClick={() => setMenuOpen(v => !v)} className="p-2 rounded-lg text-gray-400">
-              {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            <button
+              onClick={() => setMenuOpen(v => !v)}
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              className="p-2.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors"
+            >
+              {menuOpen ? <X className="w-[18px] h-[18px]" /> : <Menu className="w-[18px] h-[18px]" />}
             </button>
           </div>
         </div>
         <AnimatePresence>
           {menuOpen && (
-            <motion.div
+            <motion.nav
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="overflow-hidden border-t border-gray-100 dark:border-white/[0.04] bg-[#f8f8f9] dark:bg-[#080808]"
+              className="absolute top-full inset-x-0 overflow-hidden border-b border-gray-200 dark:border-white/[0.08] bg-[#f8f8f9] dark:bg-[#080808] shadow-xl shadow-black/10"
             >
-              <div className="px-5 py-3 flex flex-col gap-0.5">
-                {navItems.map(({ id, label }) => (
+              <div className="px-4 py-3 flex flex-col gap-0.5">
+                {navItems.map(({ id, label, num }) => (
                   <button key={id} onClick={() => scrollTo(id)}
-                    className={`text-left py-2.5 px-3 rounded-lg text-sm font-mono transition-colors ${
+                    className={`flex items-center justify-between text-left py-3 px-3 rounded-lg text-sm font-mono transition-colors ${
                       active === id
                         ? 'text-accent-600 dark:text-accent-400 bg-accent-50 dark:bg-accent-500/10'
-                        : 'text-gray-500 dark:text-gray-400'
+                        : 'text-gray-600 dark:text-gray-400'
                     }`}
                   >
                     {label}
+                    <span className="text-[10px] opacity-50">{num}</span>
                   </button>
                 ))}
               </div>
-            </motion.div>
+            </motion.nav>
           )}
         </AnimatePresence>
       </header>
@@ -178,84 +223,73 @@ export default function HomePage() {
           lg:sticky lg:top-0 lg:h-screen lg:w-[380px] lg:flex-shrink-0
           lg:flex lg:flex-col lg:py-7 lg:pl-7 lg:pr-5
           lg:overflow-y-auto lg:scrollbar-hide
-          px-5 pt-7 pb-5
+          px-4 sm:px-6 pt-7 pb-5
         ">
 
           {/* ─ Hero block ───── */}
           <motion.div
             className="flex-1 flex flex-col gap-3 lg:gap-3.5"
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65 }}
+            transition={{ duration: 0.45 }}
           >
             {/* Profile image */}
-            <div className="relative w-[130px] h-[130px] flex-shrink-0">
-              <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-accent-400/20 to-fuchsia-400/15 blur-xl pointer-events-none" />
-              <div className="relative w-full h-full rounded-2xl overflow-hidden ring-[3px] ring-accent-400/30 shadow-2xl shadow-accent-500/20">
+            <div className="relative w-[120px] h-[120px] lg:w-[130px] lg:h-[130px] flex-shrink-0">
+              <div className="absolute -inset-3 rounded-2xl bg-gradient-to-br from-accent-400/25 to-fuchsia-400/20 blur-xl pointer-events-none" />
+              <div className="relative w-full h-full rounded-2xl overflow-hidden ring-[3px] ring-accent-400/40 shadow-2xl shadow-accent-500/20 bg-gray-200 dark:bg-gray-800">
                 <img
-                  src={theme === 'dark' ? '/1.jpeg' : '/2.jpeg'}
+                  src="/profile.webp"
                   alt="Abhikalp Srivastava"
-                  width={600}
-                  height={600}
+                  width={320}
+                  height={320}
+                  {...{ fetchpriority: 'high' }}
+                  decoding="async"
                   className="w-full h-full object-cover"
-                  style={{ transition: 'opacity 0.15s' }}
                 />
               </div>
             </div>
 
             {/* Status */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.07] w-fit shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.10] w-fit shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="font-mono text-xs text-gray-600 dark:text-gray-400">SWE @ UKG · Pune</span>
+              <span className="font-mono text-xs text-gray-700 dark:text-gray-300">SWE @ UKG · Pune</span>
             </div>
 
             {/* Name */}
-            <div>
-              <h1 className="font-bold leading-[1.08] tracking-tight">
-                <span className="block text-3xl lg:text-[2.4rem] text-gray-900 dark:text-white">Abhikalp</span>
-                <span className="block text-3xl lg:text-[2.4rem] gradient-text">Srivastava</span>
-              </h1>
-            </div>
+            <h1 className="font-bold leading-[1.08] tracking-tight">
+              <span className="block text-[2rem] lg:text-[2.4rem] text-gray-900 dark:text-white">Abhikalp</span>
+              <span className="block text-[2rem] lg:text-[2.4rem] gradient-text">Srivastava</span>
+            </h1>
 
-            {/* Animated role */}
-            <div className="flex items-center gap-2 h-6">
-              <span className="font-mono text-accent-500 text-sm select-none">$</span>
-              <AnimatePresence mode="wait">
-                <motion.span
-                  key={titleIdx}
-                  initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -5 }}
-                  transition={{ duration: 0.18 }}
-                  className="font-mono text-sm text-gray-600 dark:text-gray-400 cursor-blink"
-                >
-                  {titles[titleIdx]}
-                </motion.span>
-              </AnimatePresence>
-            </div>
+            <RotatingTitle />
 
             {/* Bio */}
-            <p className="text-[13px] text-gray-500 dark:text-gray-400 leading-relaxed max-w-[280px]">
-              Building production-grade backend systems and agentic AI pipelines at UKG.
-              B.Tech CSE · IIIT Bhubaneswar · CGPA&nbsp;9.27.
+            <p className="text-[13.5px] text-gray-600 dark:text-gray-400 leading-relaxed max-w-[310px]">
+              Building <span className="text-gray-900 dark:text-gray-200 font-medium">Java backend services</span> for
+              UKG's payroll engine (~8M employees) and shipping{' '}
+              <span className="text-gray-900 dark:text-gray-200 font-medium">production AI tooling</span> with LLMs,
+              RAG and agentic pipelines.
+              <span className="block mt-1.5 font-mono text-[11.5px] text-gray-500 dark:text-gray-500">
+                B.Tech CSE · IIIT Bhubaneswar · CGPA&nbsp;9.27
+              </span>
             </p>
 
             {/* CTA links */}
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2 pt-0.5">
               <a
-                href="https://drive.google.com/file/d/1GSVaicSiq2d1wvDKLEsF-aAPlbz7uK6e/view?usp=sharing"
+                href={RESUME_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 bg-accent-500 hover:bg-accent-600 text-white text-xs font-mono rounded-lg shadow-md shadow-accent-500/25 transition-all duration-200"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 bg-accent-600 hover:bg-accent-700 text-white text-xs font-mono rounded-lg shadow-md shadow-accent-500/25 transition-colors duration-200"
               >
-                View Resume <ArrowUpRight className="w-3 h-3" />
+                View Resume <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <button
                 onClick={() => scrollTo('contact')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono text-gray-600 dark:text-gray-400 rounded-lg border border-gray-200 dark:border-white/[0.08] hover:border-accent-400/50 hover:text-accent-600 dark:hover:text-accent-400 transition-all duration-200"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono text-gray-700 dark:text-gray-300 bg-white dark:bg-white/[0.03] rounded-lg border border-gray-200 dark:border-white/[0.12] hover:border-accent-400/60 hover:text-accent-600 dark:hover:text-accent-400 transition-colors duration-200"
               >
                 Say Hello
               </button>
@@ -264,45 +298,35 @@ export default function HomePage() {
           </motion.div>
 
           {/* ─ Nav (desktop only) ───── */}
-          <motion.nav
-            className="hidden lg:flex flex-col gap-1 pt-6 pb-4"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.35, duration: 0.5 }}
-          >
+          <nav className="hidden lg:flex flex-col gap-1 pt-6 pb-4" aria-label="Sections">
             {navItems.map(({ id, label, num }) => (
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
+                aria-current={active === id ? 'true' : undefined}
                 className="group flex items-center gap-3 py-1.5 text-left"
               >
-                {/* Animated line */}
                 <div className={`h-[1.5px] rounded-full transition-all duration-300 ${
                   active === id
                     ? 'w-12 bg-accent-500'
                     : 'w-5 bg-gray-300 dark:bg-gray-700 group-hover:w-8 group-hover:bg-gray-400 dark:group-hover:bg-gray-500'
                 }`} />
-                <span className={`font-mono text-[11px] tracking-[0.12em] uppercase transition-all duration-200 ${
+                <span className={`font-mono text-[11px] tracking-[0.12em] uppercase transition-colors duration-200 ${
                   active === id
                     ? 'text-accent-600 dark:text-accent-400 font-semibold'
-                    : 'text-gray-400 dark:text-gray-600 group-hover:text-gray-700 dark:group-hover:text-gray-300'
+                    : 'text-gray-500 dark:text-gray-500 group-hover:text-gray-800 dark:group-hover:text-gray-300'
                 }`}>
                   {label}
                 </span>
                 {active === id && (
-                  <span className="ml-auto font-mono text-[9px] text-accent-400/60">{num}</span>
+                  <span className="ml-auto font-mono text-[9px] text-accent-500/70">{num}</span>
                 )}
               </button>
             ))}
-          </motion.nav>
+          </nav>
 
           {/* ─ Bottom bar ───── */}
-          <motion.div
-            className="flex items-center justify-between pt-4 border-t border-gray-100 dark:border-white/[0.05]"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-          >
+          <div className="flex items-center justify-between pt-4 mt-4 lg:mt-0 border-t border-gray-200 dark:border-white/[0.08]">
             <div className="flex items-center gap-1">
               {socials.map(({ icon: Icon, href, label }) => (
                 <a
@@ -311,25 +335,24 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="p-2 rounded-lg text-gray-400 dark:text-gray-500 hover:text-accent-500 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-all duration-200"
+                  title={label}
+                  className="p-2.5 rounded-lg text-gray-500 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-accent-50 dark:hover:bg-accent-500/10 transition-colors duration-200"
                 >
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
-          </motion.div>
+          </div>
 
         </aside>
 
         {/* ══ RIGHT PANEL ═════════════════════════ */}
-        <main className="flex-1 min-w-0 lg:border-l lg:border-gray-100 dark:lg:border-white/[0.04] relative">
+        <main ref={mainRef} className="flex-1 min-w-0 lg:border-l lg:border-gray-200/80 dark:lg:border-white/[0.06] relative lg:pr-6">
 
-          {/* ── Vertical section tracker ─────── */}
-          <div className="hidden lg:block absolute top-0 right-0 w-8 h-full z-30 pointer-events-none">
-            {/* Rail line */}
-            <div className="absolute top-0 right-3 w-[2px] h-full bg-gray-200/50 dark:bg-white/[0.04]" />
+          {/* ── Vertical section tracker (desktop) ─────── */}
+          <div className="hidden lg:block absolute top-0 right-0 w-8 h-full z-30 pointer-events-none" aria-hidden="true">
+            <div className="absolute top-0 right-3 w-[2px] h-full bg-gray-200/70 dark:bg-white/[0.05]" />
 
-            {/* Section dots */}
             {navItems.map(({ id, label }) => {
               const pos = sectionPositions[id];
               if (pos === undefined) return null;
@@ -341,21 +364,17 @@ export default function HomePage() {
                   style={{ top: `${pos}%`, transform: 'translateY(-50%)' }}
                   onClick={() => scrollTo(id)}
                 >
-                  <div className={`relative flex items-center justify-center transition-all duration-300 ${isActive ? 'scale-100' : 'scale-75 opacity-50'}`}>
-                    {isActive && (
-                      <div className="absolute w-7 h-7 rounded-full bg-amber-400/20 animate-ping" style={{ animationDuration: '2s' }} />
-                    )}
+                  <div className={`relative flex items-center justify-center transition-all duration-300 ${isActive ? 'scale-100' : 'scale-75 opacity-60'}`}>
                     <div className={`w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
                       isActive
                         ? 'bg-amber-400 border-amber-500 shadow-[0_0_10px_rgba(251,191,36,0.6)]'
                         : 'bg-white dark:bg-[#141414] border-gray-300 dark:border-gray-600 group-hover:border-amber-400'
                     }`} />
                   </div>
-                  {/* Label tooltip */}
-                  <div className={`absolute right-10 whitespace-nowrap font-mono text-[10px] tracking-wider uppercase px-2 py-1 rounded-md transition-all duration-200 ${
+                  <div className={`absolute right-10 whitespace-nowrap font-mono text-[10px] tracking-wider uppercase px-2 py-1 rounded-md transition-opacity duration-200 ${
                     isActive
-                      ? 'opacity-100 bg-amber-400/10 text-amber-600 dark:text-amber-400 border border-amber-400/20'
-                      : 'opacity-0 group-hover:opacity-100 bg-gray-100 dark:bg-gray-800 text-gray-500 dark:text-gray-400 border border-gray-200/50 dark:border-gray-700/50'
+                      ? 'opacity-100 bg-amber-50 dark:bg-amber-400/10 text-amber-700 dark:text-amber-400 border border-amber-400/30'
+                      : 'opacity-0 group-hover:opacity-100 bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700'
                   }`}>
                     {label}
                   </div>
@@ -363,7 +382,6 @@ export default function HomePage() {
               );
             })}
 
-            {/* Active section glow trail */}
             {sectionPositions[active] !== undefined && (
               <motion.div
                 className="absolute right-[9px] w-[6px] rounded-full"
@@ -376,46 +394,35 @@ export default function HomePage() {
             )}
           </div>
 
-          <section id="about" className="px-5 lg:px-8 py-10 lg:py-12">
+          <section id="about" className="px-3 sm:px-5 lg:px-8 py-5 lg:py-8">
             <div className="section-box"><AboutSection /></div>
           </section>
-          <Divider />
-          <section id="resume" className="px-5 lg:px-8 py-10 lg:py-12">
+          <section id="resume" className="px-3 sm:px-5 lg:px-8 py-5 lg:py-8">
             <div className="section-box"><ResumeSection /></div>
           </section>
-          <Divider />
-          <section id="portfolio" className="px-5 lg:px-8 py-10 lg:py-12">
+          <section id="portfolio" className="px-3 sm:px-5 lg:px-8 py-5 lg:py-8">
             <div className="section-box"><Suspense fallback={<Spinner />}><PortfolioSection /></Suspense></div>
           </section>
-          <Divider />
-          <section id="blog" className="px-5 lg:px-8 py-10 lg:py-12">
-            <div className="section-box"><Suspense fallback={<Spinner />}><BlogSection /></Suspense></div>
-          </section>
-          <Divider />
-          <section id="contact" className="px-5 lg:px-8 py-10 lg:py-12">
+          <section id="contact" className="px-3 sm:px-5 lg:px-8 py-5 lg:py-8">
             <div className="section-box"><ContactSection /></div>
           </section>
 
           {/* Footer */}
-          <div className="border-t border-gray-100 dark:border-white/[0.04] px-6 lg:px-14 py-8">
+          <footer className="border-t border-gray-200 dark:border-white/[0.06] px-5 lg:px-10 py-8 mt-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <p className="font-mono text-xs text-gray-400 dark:text-gray-600">
-                © 2025 Abhikalp Srivastava
+              <p className="font-mono text-xs text-gray-500 dark:text-gray-500">
+                © {new Date().getFullYear()} Abhikalp Srivastava · Built with React, TypeScript & Tailwind
               </p>
               <div className="flex items-center gap-5">
-                {[
-                  { l: 'GitHub',   h: 'https://github.com/abhisri15' },
-                  { l: 'LinkedIn', h: 'https://www.linkedin.com/in/abhikalp-srivastava-00ab4122a/' },
-                  { l: 'Email',    h: 'mailto:abhikalp15092003@gmail.com' },
-                ].map(({ l, h }) => (
-                  <a key={l} href={h} target="_blank" rel="noopener noreferrer"
-                    className="font-mono text-xs text-gray-400 dark:text-gray-600 hover:text-accent-500 dark:hover:text-accent-400 transition-colors">
-                    {l}
+                {socials.map(({ label, href }) => (
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer"
+                    className="font-mono text-xs text-gray-500 dark:text-gray-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+                    {label}
                   </a>
                 ))}
               </div>
             </div>
-          </div>
+          </footer>
 
         </main>
       </div>

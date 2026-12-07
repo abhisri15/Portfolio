@@ -1,15 +1,16 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import ProjectCard from '../ui/ProjectCard';
-import { projectsData } from '../../data/projectsData';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
+import ProjectCard, { FeaturedProjectCard } from '../ui/ProjectCard';
+import { featuredProject, projectsData } from '../../data/projectsData';
+import WritingList from './BlogSection';
 
-const tags = ['All', 'ML / AI', 'Backend', 'LLMs', 'Research'];
+const tags = ['All', 'Backend', 'LLMs & GenAI', 'ML / CV', 'Research'];
 
 const tagMap: Record<string, string[]> = {
-  'ML / AI':  ['TensorFlow', 'Scikit-learn', 'PyTorch', 'CNN', 'Deep Q-Learning', 'Collaborative Filtering', 'CycleGAN', 'Computer Vision'],
-  'Backend':  ['Flask', 'REST APIs', 'SQLite', 'CRUD', 'Authentication', 'WTForms'],
-  'LLMs':     ['LLMs', 'RAG', 'LangChain', 'Llama2', 'Pinecone', 'OpenAI GPT', 'Generative AI'],
-  'Research': ['IEEE Research'],
+  'Backend':      ['Flask', 'REST APIs', 'GCP', 'Streamlit', 'TMDB API'],
+  'LLMs & GenAI': ['LLMs', 'RAG', 'Generative AI'],
+  'ML / CV':      ['TensorFlow', 'PyTorch', 'CNN', 'Deep Q-Learning', 'Computer Vision', 'Cosine Similarity', 'Scikit-learn'],
+  'Research':     ['IEEE Research'],
 };
 
 const PortfolioSection = () => {
@@ -23,52 +24,52 @@ const PortfolioSection = () => {
     <div className="space-y-6">
 
       {/* Header */}
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="space-y-1.5">
-        <p className="font-mono text-xs text-accent-500/60 dark:text-accent-400/50 select-none">// projects[]</p>
-        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">My Projects</h2>
-        <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xl">
-          Technical projects across ML, AI, backend systems, and research.
+      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }} className="space-y-2">
+        <p className="eyebrow">// projects[]</p>
+        <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Projects</h2>
+        <p className="text-sm text-gray-600 dark:text-gray-400 max-w-xl">
+          Systems built to go deep: concurrency, backend services, LLM applications and applied ML research.
         </p>
       </motion.div>
 
+      {/* Featured */}
+      <FeaturedProjectCard {...featuredProject} />
+
       {/* Filter */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.1 }}
-        className="flex flex-wrap gap-2"
-      >
+      <div className="flex flex-wrap items-center gap-2 pt-2" role="tablist" aria-label="Filter projects">
         {tags.map(tag => (
           <button
             key={tag}
+            role="tab"
+            aria-selected={active === tag}
             onClick={() => setActive(tag)}
-            className={`font-mono text-xs px-4 py-1.5 rounded border transition-all duration-200 ${
+            className={`font-mono text-xs px-3.5 py-1.5 rounded-lg border transition-colors duration-200 ${
               active === tag
-                ? 'bg-accent-500 text-white border-accent-500 shadow-sm'
-                : 'text-gray-500 dark:text-gray-400 border-gray-200/70 dark:border-gray-700/50 hover:border-accent-400/50 hover:text-accent-600 dark:hover:text-accent-400 bg-white/50 dark:bg-gray-900/30'
+                ? 'bg-accent-600 text-white border-accent-600 shadow-sm'
+                : 'text-gray-600 dark:text-gray-400 border-gray-200 dark:border-white/[0.10] hover:border-accent-400/60 hover:text-accent-600 dark:hover:text-accent-400 bg-white dark:bg-white/[0.02]'
             }`}
           >
             {tag}
           </button>
         ))}
-        <span className="font-mono text-[10px] text-gray-400 dark:text-gray-600 self-center ml-1">
+        <span className="font-mono text-[10px] text-gray-500 ml-1">
           {filtered.length} result{filtered.length !== 1 ? 's' : ''}
         </span>
-      </motion.div>
+      </div>
 
       {/* Grid */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={active}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
-        >
-          {filtered.map(p => <ProjectCard key={p.title} {...p} />)}
-        </motion.div>
-      </AnimatePresence>
+      <motion.div
+        key={active}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.22 }}
+        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"
+      >
+        {filtered.map(p => <ProjectCard key={p.title} {...p} />)}
+      </motion.div>
+
+      {/* Technical writing */}
+      <WritingList />
 
     </div>
   );
