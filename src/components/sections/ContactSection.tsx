@@ -45,7 +45,19 @@ const ContactSection = () => {
       const send = emailjs.send(
         SERVICE_ID,
         TEMPLATE_ID,
-        { from_name: form.name, from_email: form.email, reply_to: form.email, subject: form.subject, message: form.message },
+        {
+          // Names used by the "Contact Us" template: {{name}} {{email}} {{title}} {{time}} {{message}}
+          name: form.name,
+          email: form.email,
+          title: form.subject,
+          time: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+          message: form.message,
+          // Common aliases, so a template using either naming style still fills in.
+          from_name: form.name,
+          from_email: form.email,
+          reply_to: form.email,
+          subject: form.subject,
+        },
         PUBLIC_KEY,
       );
       const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 12000));
