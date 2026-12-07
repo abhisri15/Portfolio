@@ -7,7 +7,7 @@ import { EMAIL, PHONE, LOCATION, LINKS, RESUME_URL } from '../../data/site';
 // EmailJS public identifiers (safe to ship to the browser).
 // If sending fails with "Gmail_API: Invalid grant", reconnect Gmail for this
 // service in the EmailJS dashboard (Email Services → service → Reconnect).
-const SERVICE_ID  = 'service_xp44d7b';
+const SERVICE_ID  = 'service_f08a9hf';
 const TEMPLATE_ID = 'template_k4xco85';
 const PUBLIC_KEY  = 'cTTL5rhvDIXphsefm';
 
