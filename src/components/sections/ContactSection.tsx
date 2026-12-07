@@ -170,16 +170,19 @@ const ContactSection = () => {
           <form onSubmit={onSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="name" className={labelCls}>Full Name</label>
+                <label htmlFor="name" className={labelCls}>Your Name</label>
                 <input id="name" name="name" type="text" autoComplete="name" required value={form.name} onChange={onChange}
                   className={inputCls} placeholder="Your name" />
               </div>
               <div>
-                <label htmlFor="email" className={labelCls}>Email Address</label>
+                <label htmlFor="email" className={labelCls}>Your Email</label>
                 <input id="email" name="email" type="email" autoComplete="email" required value={form.email} onChange={onChange}
-                  className={inputCls} placeholder="you@company.com" />
+                  aria-describedby="email-hint" className={inputCls} placeholder="you@company.com" />
               </div>
             </div>
+            <p id="email-hint" className="-mt-1.5 text-[11.5px] text-gray-500 dark:text-gray-400">
+              Your message comes straight to my inbox. Your email is only used to reply to you.
+            </p>
             <div>
               <label htmlFor="subject" className={labelCls}>Subject</label>
               <input id="subject" name="subject" type="text" required value={form.subject} onChange={onChange}
