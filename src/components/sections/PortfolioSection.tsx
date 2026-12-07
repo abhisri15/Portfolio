@@ -46,7 +46,7 @@ const PortfolioSection = () => {
             className={`font-mono text-xs px-3.5 py-1.5 rounded-lg border transition-colors duration-200 ${
               active === tag
                 ? 'bg-accent-600 text-white border-accent-600 shadow-sm'
-                : 'text-gray-600 dark:text-gray-400 border-gray-200 dark:border-white/[0.10] hover:border-accent-400/60 hover:text-accent-600 dark:hover:text-accent-400 bg-white dark:bg-white/[0.02]'
+                : 'text-gray-600 dark:text-gray-400 border-gray-200 dark:border-white/[0.15] hover:border-accent-400/60 hover:text-accent-600 dark:hover:text-accent-400 bg-white dark:bg-white/[0.02]'
             }`}
           >
             {tag}

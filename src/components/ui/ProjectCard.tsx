@@ -39,7 +39,7 @@ const Rich = ({ text }: { text: string }) => (
 export const FeaturedProjectCard: FC<ProjectProps> = (p) => {
   const links = linksOf(p);
   return (
-    <article className="card overflow-hidden border-accent-300/70 dark:border-accent-400/30">
+    <article className="card overflow-hidden border-accent-300/70 dark:border-accent-400/45">
       <div className="grid grid-cols-1 lg:grid-cols-5">
         {/* Terminal visual */}
         <div className="lg:col-span-2 bg-[#0d0d12] text-gray-300 font-mono text-[11.5px] leading-relaxed flex flex-col">
@@ -63,7 +63,7 @@ export const FeaturedProjectCard: FC<ProjectProps> = (p) => {
         {/* Content */}
         <div className="lg:col-span-3 p-5 sm:p-6 flex flex-col">
           <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent-50 dark:bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-200 dark:border-accent-400/25">
+            <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-accent-50 dark:bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-200 dark:border-accent-400/35">
               <Star className="w-3 h-3" /> Featured · Systems
             </span>
           </div>
@@ -144,7 +144,7 @@ const ProjectCard: FC<ProjectProps> = (p) => {
 
         <div className="flex flex-wrap gap-1.5 mb-3">
           {technologies.slice(0, 4).map(t => (
-            <span key={t} className="font-mono text-[11px] px-2 py-0.5 bg-gray-50 dark:bg-white/[0.04] text-gray-600 dark:text-gray-400 rounded-md border border-gray-200 dark:border-white/[0.08]">
+            <span key={t} className="font-mono text-[11px] px-2 py-0.5 bg-gray-50 dark:bg-white/[0.04] text-gray-600 dark:text-gray-400 rounded-md border border-gray-200 dark:border-white/[0.13]">
               {t}
             </span>
           ))}
@@ -154,7 +154,7 @@ const ProjectCard: FC<ProjectProps> = (p) => {
         </div>
 
         {links.length > 0 && (
-          <div className="flex items-center gap-4 pt-3 border-t border-gray-200 dark:border-white/[0.07]">
+          <div className="flex items-center gap-4 pt-3 border-t border-gray-200 dark:border-white/[0.12]">
             {links.map(({ href, icon: Icon, label }) => (
               <a key={label} href={href} target="_blank" rel="noopener noreferrer"
                 className="flex items-center gap-1.5 font-mono text-[11px] text-gray-600 dark:text-gray-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors py-1"

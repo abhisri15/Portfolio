@@ -26,7 +26,7 @@ const WritingList = () => (
         All articles <ArrowUpRight className="w-3 h-3" />
       </a>
     </div>
-    <ul className="divide-y divide-gray-200 dark:divide-white/[0.07]">
+    <ul className="divide-y divide-gray-200 dark:divide-white/[0.12]">
       {posts.map(p => (
         <li key={p.url}>
           <a

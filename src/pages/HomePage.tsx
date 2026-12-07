@@ -147,7 +147,7 @@ export default function HomePage() {
       {/* ── Fixed theme toggle (desktop) ─────── */}
       <button
         onClick={toggleTheme}
-        className="fixed top-4 right-4 z-[201] hidden lg:flex items-center justify-center w-11 h-11 rounded-xl bg-white dark:bg-[#151518] border border-gray-200 dark:border-white/[0.12] shadow-lg shadow-accent-500/10 hover:border-accent-400/60 text-gray-600 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors duration-200"
+        className="fixed top-4 right-4 z-[201] hidden lg:flex items-center justify-center w-11 h-11 rounded-xl bg-white dark:bg-[#151518] border border-gray-200 dark:border-white/[0.17] shadow-lg shadow-accent-500/10 hover:border-accent-400/60 text-gray-600 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 transition-colors duration-200"
         aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
       >
         <AnimatePresence mode="wait" initial={false}>
@@ -164,7 +164,7 @@ export default function HomePage() {
       </button>
 
       {/* ── Mobile header ─────────────────────── */}
-      <header className="lg:hidden sticky top-0 z-50 bg-[#f8f8f9]/95 dark:bg-[#080808]/95 border-b border-gray-200 dark:border-white/[0.08]">
+      <header className="lg:hidden sticky top-0 z-50 bg-[#f8f8f9] dark:bg-[#0a0a0c] border-b border-gray-200 dark:border-white/[0.13]">
         <div className="flex items-center justify-between px-4 h-14">
           <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="font-mono font-bold text-sm text-gray-900 dark:text-white">
             Abhikalp<span className="text-accent-500">.</span>dev
@@ -194,7 +194,7 @@ export default function HomePage() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="absolute top-full inset-x-0 overflow-hidden border-b border-gray-200 dark:border-white/[0.08] bg-[#f8f8f9] dark:bg-[#080808] shadow-xl shadow-black/10"
+              className="absolute top-full inset-x-0 overflow-hidden border-b border-gray-200 dark:border-white/[0.13] bg-[#f8f8f9] dark:bg-[#080808] shadow-xl shadow-black/10"
             >
               <div className="px-4 py-3 flex flex-col gap-0.5">
                 {navItems.map(({ id, label, num }) => (
@@ -250,7 +250,7 @@ export default function HomePage() {
             </div>
 
             {/* Status */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.10] w-fit shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.15] w-fit shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-70" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -289,7 +289,7 @@ export default function HomePage() {
               </a>
               <button
                 onClick={() => scrollTo('contact')}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono text-gray-700 dark:text-gray-300 bg-white dark:bg-white/[0.03] rounded-lg border border-gray-200 dark:border-white/[0.12] hover:border-accent-400/60 hover:text-accent-600 dark:hover:text-accent-400 transition-colors duration-200"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-mono text-gray-700 dark:text-gray-300 bg-white dark:bg-white/[0.03] rounded-lg border border-gray-200 dark:border-white/[0.17] hover:border-accent-400/60 hover:text-accent-600 dark:hover:text-accent-400 transition-colors duration-200"
               >
                 Say Hello
               </button>
@@ -326,7 +326,7 @@ export default function HomePage() {
           </nav>
 
           {/* ─ Bottom bar ───── */}
-          <div className="flex items-center justify-between pt-4 mt-4 lg:mt-0 border-t border-gray-200 dark:border-white/[0.08]">
+          <div className="flex items-center justify-between pt-4 mt-4 lg:mt-0 border-t border-gray-200 dark:border-white/[0.13]">
             <div className="flex items-center gap-1">
               {socials.map(({ icon: Icon, href, label }) => (
                 <a
@@ -347,7 +347,7 @@ export default function HomePage() {
         </aside>
 
         {/* ══ RIGHT PANEL ═════════════════════════ */}
-        <main ref={mainRef} className="flex-1 min-w-0 lg:border-l lg:border-gray-200/80 dark:lg:border-white/[0.06] relative lg:pr-6">
+        <main ref={mainRef} className="flex-1 min-w-0 lg:border-l lg:border-gray-200/80 dark:lg:border-white/[0.11] relative lg:pr-6">
 
           {/* ── Vertical section tracker (desktop) ─────── */}
           <div className="hidden lg:block absolute top-0 right-0 w-8 h-full z-30 pointer-events-none" aria-hidden="true">
@@ -368,7 +368,7 @@ export default function HomePage() {
                     <div className={`w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
                       isActive
                         ? 'bg-amber-400 border-amber-500 shadow-[0_0_10px_rgba(251,191,36,0.6)]'
-                        : 'bg-white dark:bg-[#141414] border-gray-300 dark:border-gray-600 group-hover:border-amber-400'
+                        : 'bg-white dark:bg-[#141414] border-gray-300 dark:border-gray-500 group-hover:border-amber-400'
                     }`} />
                   </div>
                   <div className={`absolute right-10 whitespace-nowrap font-mono text-[10px] tracking-wider uppercase px-2 py-1 rounded-md transition-opacity duration-200 ${
@@ -408,7 +408,7 @@ export default function HomePage() {
           </section>
 
           {/* Footer */}
-          <footer className="border-t border-gray-200 dark:border-white/[0.06] px-5 lg:px-10 py-8 mt-4">
+          <footer className="border-t border-gray-200 dark:border-white/[0.11] px-5 lg:px-10 py-8 mt-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <p className="font-mono text-xs text-gray-500 dark:text-gray-500">
                 © {new Date().getFullYear()} Abhikalp Srivastava · Built with React, TypeScript & Tailwind

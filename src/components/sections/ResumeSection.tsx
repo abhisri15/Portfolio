@@ -126,7 +126,7 @@ const ResumeSection = () => (
         <a
           href={RESUME_URL}
           download="Abhikalp_Srivastava_Resume.pdf"
-          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.12] rounded-lg hover:border-accent-400/60 hover:text-accent-600 dark:hover:text-accent-400 transition-colors duration-200"
+          className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/[0.17] rounded-lg hover:border-accent-400/60 hover:text-accent-600 dark:hover:text-accent-400 transition-colors duration-200"
         >
           <Download className="w-4 h-4" />
           PDF
@@ -137,14 +137,14 @@ const ResumeSection = () => (
     {/* Experience */}
     <motion.section {...fadeUp(0.05)}>
       <SectionLabel icon={Briefcase} title="Experience" comment="// work_history[]" />
-      <div className="relative pl-4 sm:pl-5 border-l-2 border-gray-200 dark:border-white/[0.08] space-y-4">
+      <div className="relative pl-4 sm:pl-5 border-l-2 border-gray-200 dark:border-white/[0.13] space-y-4">
         {experiences.map((exp, i) => (
           <div key={i} className="relative">
             {/* Timeline node */}
             <div className={`absolute -left-[23px] sm:-left-[27px] top-6 w-3 h-3 rounded-full border-2 ${
               exp.current
                 ? 'bg-orange-400 border-orange-500 shadow-[0_0_8px_rgba(251,146,60,0.6)]'
-                : 'bg-white dark:bg-[#0e0e0e] border-gray-300 dark:border-gray-600'
+                : 'bg-white dark:bg-[#0e0e0e] border-gray-300 dark:border-gray-500'
             }`} />
 
             <div className={`card p-4 sm:p-6 ${exp.current ? 'border-l-[3px] border-l-orange-400 dark:border-l-orange-400' : ''}`}>
@@ -174,7 +174,7 @@ const ResumeSection = () => (
                 </div>
               </div>
               {/* Points */}
-              <ul className="space-y-2.5 border-t border-gray-200 dark:border-white/[0.07] pt-4">
+              <ul className="space-y-2.5 border-t border-gray-200 dark:border-white/[0.12] pt-4">
                 {exp.points.map((p, pi) => (
                   <li key={pi} className="flex items-start gap-3 text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
                     <span className={`font-mono text-xs flex-shrink-0 mt-0.5 ${exp.current ? 'text-orange-500' : 'text-gray-400 dark:text-gray-600'}`}>
@@ -187,7 +187,7 @@ const ResumeSection = () => (
               {/* Stack */}
               <div className="flex flex-wrap gap-1.5 mt-4">
                 {exp.stack.map(t => (
-                  <span key={t} className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-gray-50 dark:bg-white/[0.04] text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/[0.08]">{t}</span>
+                  <span key={t} className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-gray-50 dark:bg-white/[0.04] text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/[0.13]">{t}</span>
                 ))}
               </div>
             </div>

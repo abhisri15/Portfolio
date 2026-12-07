@@ -14,7 +14,7 @@ const PUBLIC_KEY  = 'cTTL5rhvDIXphsefm';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const inputCls =
-  'w-full px-3.5 py-2.5 text-sm bg-white dark:bg-white/[0.03] border border-gray-300/80 dark:border-white/[0.12] rounded-lg ' +
+  'w-full px-3.5 py-2.5 text-sm bg-white dark:bg-white/[0.03] border border-gray-300/80 dark:border-white/[0.17] rounded-lg ' +
   'text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 ' +
   'focus:outline-none focus:ring-2 focus:ring-accent-500/40 focus:border-accent-500 transition-colors duration-150';
 
@@ -128,7 +128,7 @@ const ContactSection = () => {
                 { icon: FileText, label: 'Resume',   href: RESUME_URL },
               ].map(({ icon: Icon, label, href }) => (
                 <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 dark:border-white/[0.10] text-xs font-mono text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 hover:border-accent-400/60 transition-colors">
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-gray-200 dark:border-white/[0.15] text-xs font-mono text-gray-700 dark:text-gray-300 hover:text-accent-600 dark:hover:text-accent-400 hover:border-accent-400/60 transition-colors">
                   <Icon className="w-3.5 h-3.5" />{label}
                 </a>
               ))}

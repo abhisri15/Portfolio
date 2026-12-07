@@ -136,7 +136,7 @@ const AboutSection = () => (
             {interests.map(item => (
               <span
                 key={item}
-                className="text-xs px-2.5 py-1 rounded-full bg-accent-50 dark:bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-200 dark:border-accent-400/25"
+                className="text-xs px-2.5 py-1 rounded-full bg-accent-50 dark:bg-accent-500/10 text-accent-700 dark:text-accent-300 border border-accent-200 dark:border-accent-400/35"
               >
                 {item}
               </span>

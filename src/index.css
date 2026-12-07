@@ -7,26 +7,34 @@ html { scroll-behavior: smooth; }
 section[id] { scroll-margin-top: 60px; }
 @media (min-width: 1024px) { section[id] { scroll-margin-top: 0; } }
 
-/* ── Dot-grid background ─────────────────────────── */
+/* ── Page background: soft accent glow + dot grid ─ */
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  background-image: radial-gradient(
-    circle,
-    rgba(139, 92, 246, 0.07) 1px,
-    transparent 1px
-  );
-  background-size: 32px 32px;
+  background-image:
+    radial-gradient(900px 520px at 85% -120px, rgba(139, 92, 246, 0.10), transparent 70%),
+    radial-gradient(700px 420px at 0% 0%, rgba(236, 72, 153, 0.05), transparent 70%),
+    radial-gradient(circle, rgba(139, 92, 246, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+.dark body {
+  background-image:
+    radial-gradient(900px 520px at 85% -120px, rgba(139, 92, 246, 0.16), transparent 70%),
+    radial-gradient(700px 420px at 0% 0%, rgba(236, 72, 153, 0.07), transparent 70%),
+    radial-gradient(circle, rgba(167, 139, 250, 0.09) 1px, transparent 1px);
 }
 
 /* ── Scrollbar ───────────────────────────────────── */
-::-webkit-scrollbar          { width: 7px; height: 7px; }
+::-webkit-scrollbar          { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track    { background: rgba(0,0,0,0.04); }
+.dark ::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
 ::-webkit-scrollbar-thumb    {
-  background: rgba(139, 92, 246, 0.35);
+  background: rgba(139, 92, 246, 0.40);
   border-radius: 999px;
 }
-::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.6); }
+::-webkit-scrollbar-thumb:hover { background: rgba(139, 92, 246, 0.65); }
+::selection { background: rgba(139, 92, 246, 0.25); }
 
 /* ── Blinking cursor ─────────────────────────────── */
 @keyframes blink {
@@ -48,21 +56,23 @@ body {
 
 /* ── Cards ───────────────────────────────────────── */
 .card {
-  @apply bg-white dark:bg-[#131316]
-         rounded-2xl border border-gray-200/90 dark:border-white/[0.10]
-         shadow-[0_1px_2px_rgba(16,24,40,0.04)] dark:shadow-none
+  @apply bg-white dark:bg-[#141419]
+         rounded-2xl border border-gray-200 dark:border-white/[0.16]
+         shadow-[0_1px_2px_rgba(16,24,40,0.05)]
+         dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.05),0_1px_2px_rgba(0,0,0,0.4)]
          transition-[border-color,box-shadow,transform] duration-200;
 }
 .card-hover {
-  @apply hover:border-accent-300 dark:hover:border-accent-400/40
-         hover:shadow-[0_6px_20px_-8px_rgba(124,58,237,0.25)];
+  @apply hover:border-accent-300 dark:hover:border-accent-400/55
+         hover:shadow-[0_8px_24px_-10px_rgba(124,58,237,0.28)]
+         dark:hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_30px_-12px_rgba(139,92,246,0.45)];
 }
 
 /* ── Terminal bar (project cards only) ───────────── */
 .term-bar {
   @apply flex items-center gap-1.5 px-3 py-2
-         bg-gray-50 dark:bg-[#1a1a1a]
-         border-b border-gray-100 dark:border-white/[0.05];
+         bg-gray-50 dark:bg-[#1b1b22]
+         border-b border-gray-200 dark:border-white/[0.10];
 }
 .term-dot { @apply w-2.5 h-2.5 rounded-full flex-shrink-0; }
 
@@ -85,25 +95,29 @@ body {
 .section-box {
   @apply relative rounded-3xl p-4 sm:p-6 lg:p-7 border;
   background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.70));
-  border-color: rgba(124, 58, 237, 0.22);
+  border-color: rgba(124, 58, 237, 0.24);
   box-shadow:
     0 1px 2px rgba(16, 24, 40, 0.04),
     0 12px 32px -16px rgba(124, 58, 237, 0.18);
 }
 .dark .section-box {
-  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.015));
-  border-color: rgba(167, 139, 250, 0.20);
+  background: linear-gradient(180deg, rgba(30, 27, 46, 0.55), rgba(16, 16, 22, 0.55));
+  border-color: rgba(167, 139, 250, 0.45);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 12px 32px -18px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 1px rgba(139, 92, 246, 0.06),
+    0 24px 60px -30px rgba(139, 92, 246, 0.45);
 }
 /* Accent hairline along the top edge of each section box */
 .section-box::before {
   content: '';
   position: absolute;
   top: -1px; left: 24px; right: 24px; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.55), rgba(244,114,182,0.45), transparent);
+  background: linear-gradient(90deg, transparent, rgba(139,92,246,0.6), rgba(244,114,182,0.5), transparent);
   pointer-events: none;
+}
+.dark .section-box::before {
+  background: linear-gradient(90deg, transparent, rgba(167,139,250,0.95), rgba(244,114,182,0.75), transparent);
 }
 
 /* ── Section header eyebrow ──────────────────────── */
@@ -115,8 +129,8 @@ body {
 .chip {
   @apply font-mono text-xs px-2.5 py-1 rounded-lg
          bg-gray-50 dark:bg-white/[0.04]
-         text-gray-600 dark:text-gray-300
-         border border-gray-200 dark:border-white/[0.09];
+         text-gray-700 dark:text-gray-300
+         border border-gray-200 dark:border-white/[0.14];
 }
 
 /* ── Focus ring for keyboard users ───────────────── */
@@ -134,4 +148,14 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* ── Section title accent bar ────────────────────── */
+.section-box h2::after {
+  content: '';
+  display: block;
+  width: 40px; height: 3px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #8b5cf6, #f472b6);
 }
